@@ -9,11 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as LaboratorioRouteImport } from './routes/laboratorio'
 import { Route as IndustriaRouteImport } from './routes/industria'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
 
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LaboratorioRoute = LaboratorioRouteImport.update({
   id: '/laboratorio',
   path: '/laboratorio',
@@ -40,12 +46,14 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/industria': typeof IndustriaRoute
   '/laboratorio': typeof LaboratorioRoute
+  '/servicios': typeof ServiciosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/industria': typeof IndustriaRoute
   '/laboratorio': typeof LaboratorioRoute
+  '/servicios': typeof ServiciosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,20 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/industria': typeof IndustriaRoute
   '/laboratorio': typeof LaboratorioRoute
+  '/servicios': typeof ServiciosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacto' | '/industria' | '/laboratorio'
+  fullPaths: '/' | '/contacto' | '/industria' | '/laboratorio' | '/servicios'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacto' | '/industria' | '/laboratorio'
-  id: '__root__' | '/' | '/contacto' | '/industria' | '/laboratorio'
+  to: '/' | '/contacto' | '/industria' | '/laboratorio' | '/servicios'
+  id:
+    | '__root__'
+    | '/'
+    | '/contacto'
+    | '/industria'
+    | '/laboratorio'
+    | '/servicios'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,10 +82,18 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   IndustriaRoute: typeof IndustriaRoute
   LaboratorioRoute: typeof LaboratorioRoute
+  ServiciosRoute: typeof ServiciosRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/laboratorio': {
       id: '/laboratorio'
       path: '/laboratorio'
@@ -107,6 +130,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   IndustriaRoute: IndustriaRoute,
   LaboratorioRoute: LaboratorioRoute,
+  ServiciosRoute: ServiciosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

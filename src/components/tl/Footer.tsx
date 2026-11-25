@@ -1,38 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle, MapPin } from "lucide-react";
 
-const cols: { title: string; items: { label: string; to?: "/" | "/laboratorio" | "/contacto" }[] }[] = [
-  {
-    title: "Ecosistemas",
-    items: [
-      { label: "Agricultura · AGRO" },
-      { label: "Ganadería · LIVE" },
-      { label: "Medicina · BIO" },
-      { label: "Manufactura 4.0 · MFG" },
-      { label: "Tecnología · NET" },
-      { label: "Oil & Gas · ENG" },
-    ],
-  },
-  {
-    title: "Plataforma",
-    items: [
-      { label: "Panel de soluciones", to: "/laboratorio" },
-      { label: "Datasets", to: "/laboratorio" },
-      { label: "Telemetría", to: "/laboratorio" },
-      { label: "Contacto", to: "/contacto" },
-      { label: "API · SDK" },
-    ],
-  },
-  {
-    title: "Investigación",
-    items: [
-      { label: "Manifiesto técnico" },
-      { label: "Whitepapers" },
-      { label: "Casos de estudio" },
-      { label: "Trust & Compliance" },
-    ],
-  },
+const serviceLinks = [
+  { label: "Analítica de Datos & BI", hash: "analitica" },
+  { label: "Ingeniería de Datos & ETL", hash: "ingenieria" },
+  { label: "Modelado Predictivo & ML", hash: "predictivo" },
+  { label: "Asistentes AI / RAG", hash: "asistentes-ai" },
+  { label: "Computer Vision & Sensores", hash: "vision" },
+  { label: "Capacitación & Mentoría", hash: "capacitacion" },
+];
+
+const exploreLinks: { label: string; to: "/" | "/servicios" | "/laboratorio" | "/contacto" }[] = [
+  { label: "Inicio", to: "/" },
+  { label: "Servicios y aplicaciones", to: "/servicios" },
+  { label: "Laboratorio interactivo", to: "/laboratorio" },
+  { label: "Contacto", to: "/contacto" },
 ];
 
 export function Footer() {
@@ -43,49 +26,83 @@ export function Footer() {
           <div className="col-span-12 md:col-span-4 space-y-4">
             <Logo />
             <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
-              Inteligencia de precisión para sectores donde el margen de error es cero.
+              Estudio independiente de Ciencia de Datos e IA aplicada. Transformamos datos operativos en tableros, automatizaciones y modelos predictivos a medida.
             </p>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full glass text-[11px] font-mono-data">
               <span className="pulse-dot" />
-              <span className="text-muted-foreground">CLINICAL PRECISION</span>
-              <span className="text-foreground">v1.0</span>
+              <span className="text-muted-foreground">RÍO CUARTO · CBA</span>
+              <span className="text-foreground">REMOTO LATAM</span>
             </div>
           </div>
-          {cols.map((c) => (
-            <div key={c.title} className="col-span-6 md:col-span-2 space-y-3">
-              <div className="label-tag">{c.title}</div>
-              <ul className="space-y-2 text-sm">
-                {c.items.map((it) =>
-                  it.to ? (
-                    <li key={it.label}>
-                      <Link to={it.to} className="text-foreground/80 hover:text-glow transition inline-flex items-center gap-1">
-                        {it.label} <ArrowUpRight className="h-3 w-3" />
-                      </Link>
-                    </li>
-                  ) : (
-                    <li key={it.label} className="text-muted-foreground hover:text-foreground/90 transition cursor-default">
-                      {it.label}
-                    </li>
-                  )
-                )}
-              </ul>
-            </div>
-          ))}
-          <div className="col-span-12 md:col-span-2 space-y-3">
-            <div className="label-tag">Estado</div>
-            <div className="font-mono-data text-[11px] text-muted-foreground space-y-1">
-              <div className="flex justify-between"><span>Latencia P50</span><span className="text-foreground">12 ms</span></div>
-              <div className="flex justify-between"><span>Uptime 30d</span><span className="text-glow">99.998%</span></div>
-              <div className="flex justify-between"><span>Nodos</span><span className="text-foreground">1,248</span></div>
+
+          <div className="col-span-6 md:col-span-3 space-y-3">
+            <div className="label-tag">Servicios</div>
+            <ul className="space-y-2 text-sm">
+              {serviceLinks.map((it) => (
+                <li key={it.hash}>
+                  <Link
+                    to="/servicios"
+                    hash={it.hash}
+                    className="text-foreground/80 hover:text-glow transition inline-flex items-center gap-1"
+                  >
+                    {it.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="col-span-6 md:col-span-2 space-y-3">
+            <div className="label-tag">Navegación</div>
+            <ul className="space-y-2 text-sm">
+              {exploreLinks.map((it) => (
+                <li key={it.to}>
+                  <Link
+                    to={it.to}
+                    className="text-foreground/80 hover:text-glow transition inline-flex items-center gap-1"
+                  >
+                    {it.label} <ArrowUpRight className="h-3 w-3" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="col-span-12 md:col-span-3 space-y-3">
+            <div className="label-tag">Contacto directo</div>
+            <div className="space-y-2.5 text-sm">
+              <div className="text-foreground font-medium">Lucas Pérez</div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Fundador & Data Scientist. Trato directo sin intermediarios para proyectos en Argentina y LATAM.
+              </p>
+              <div className="flex flex-col gap-2 pt-1">
+                <a
+                  href="https://wa.me/5493584241371"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono-data text-foreground/85 hover:text-glow transition"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-glow" />
+                  WhatsApp directo <ArrowUpRight className="h-3 w-3" />
+                </a>
+                <Link
+                  to="/contacto"
+                  hash="consulta"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono-data text-foreground/85 hover:text-glow transition"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-glow" />
+                  Solicitar diagnóstico inicial <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
+
         <div className="mt-12 pt-6 border-t border-border/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11px] font-mono-data text-muted-foreground">
-          <div>© 2026 TENSORLABS · INSTRUMENT-GRADE INTELLIGENCE</div>
-          <div className="flex gap-6">
-            <span>Diseñado bajo lineamientos ISO 27001</span>
-            <span>BUILD 2026.05.01-α</span>
-            <span>ARG · RIV · CBA</span>
+          <div>© 2026 TENSORLABS · CIENCIA DE DATOS & IA APLICADA</div>
+          <div className="flex flex-wrap gap-6">
+            <span>LUCAS PÉREZ · ESTUDIO INDEPENDIENTE</span>
+            <span>RÍO CUARTO · CÓRDOBA · ARGENTINA</span>
           </div>
         </div>
       </div>

@@ -1,18 +1,24 @@
 import { Link } from "@tanstack/react-router";
-import { Moon, Sun, ArrowUpRight, Menu, X } from "lucide-react";
+import { Moon, Sun, ArrowUpRight, Menu } from "lucide-react";
 import { Logo } from "./Logo";
 import { useTheme } from "../theme-provider";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 
+type NavItem = {
+  to: "/" | "/servicios" | "/laboratorio" | "/contacto";
+  label: string;
+  exact?: boolean;
+};
+
+const navLinks: NavItem[] = [
+  { to: "/", label: "Inicio", exact: true },
+  { to: "/servicios", label: "Servicios" },
+  { to: "/laboratorio", label: "Laboratorio" },
+  { to: "/contacto", label: "Contacto" },
+];
+
 export function Header() {
   const { theme, toggle } = useTheme();
-
-  const navLinks = [
-    { to: "/", label: "Plataforma", exact: true },
-    { to: "/industria", label: "Industrias" },
-    { to: "/laboratorio", label: "Laboratorio" },
-    { to: "/contacto", label: "Contacto" },
-  ];
 
   return (
     <header className="sticky top-0 z-50">
@@ -22,7 +28,10 @@ export function Header() {
             <div className="md:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <button className="h-8 w-8 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition">
+                  <button
+                    aria-label="Abrir menú"
+                    className="h-8 w-8 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition"
+                  >
                     <Menu className="h-4 w-4" />
                   </button>
                 </SheetTrigger>
@@ -34,58 +43,55 @@ export function Header() {
                     <nav className="flex-1 p-6 flex flex-col gap-2">
                       {navLinks.map((link) => (
                         <SheetClose asChild key={link.label}>
-                          {link.to ? (
-                            <Link
-                              to={link.to}
-                              activeOptions={link.exact ? { exact: true } : undefined}
-                              className="flex items-center h-10 px-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/30 transition text-sm font-medium"
-                              activeProps={{ className: "text-foreground bg-accent/50" }}
-                            >
-                              {link.label}
-                            </Link>
-                          ) : (
-                            <a
-                              href={link.href}
-                              className="flex items-center h-10 px-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/30 transition text-sm font-medium"
-                            >
-                              {link.label}
-                            </a>
-                          )}
+                          <Link
+                            to={link.to}
+                            activeOptions={link.exact ? { exact: true } : undefined}
+                            className="flex items-center h-10 px-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/30 transition text-sm font-medium"
+                            activeProps={{ className: "text-foreground bg-accent/50" }}
+                          >
+                            {link.label}
+                          </Link>
                         </SheetClose>
                       ))}
+                      <div className="pt-4 mt-4 border-t border-border/60">
+                        <SheetClose asChild>
+                          <Link
+                            to="/contacto"
+                            className="flex items-center justify-center gap-1.5 h-10 px-4 rounded-md bg-foreground text-background text-sm font-medium hover:opacity-90 transition"
+                          >
+                            Evaluar proyecto <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        </SheetClose>
+                      </div>
                     </nav>
                   </div>
                 </SheetContent>
               </Sheet>
             </div>
-            
-            <Link to="/"><Logo /></Link>
-            
+
+            <Link to="/" aria-label="TensorLabs Inicio">
+              <Logo />
+            </Link>
+
             <nav className="hidden md:flex items-center gap-1 text-[13px]">
               {navLinks.map((link) => (
-                link.to ? (
-                  <Link
-                    key={link.label}
-                    to={link.to}
-                    activeOptions={link.exact ? { exact: true } : undefined}
-                    className="px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground transition"
-                    activeProps={{ className: "px-3 py-1.5 rounded-md text-foreground bg-accent/50" }}
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a key={link.label} href={link.href} className="px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground transition">
-                    {link.label}
-                  </a>
-                )
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  activeOptions={link.exact ? { exact: true } : undefined}
+                  className="px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground transition"
+                  activeProps={{ className: "px-3 py-1.5 rounded-md text-foreground bg-accent/50 font-medium" }}
+                >
+                  {link.label}
+                </Link>
               ))}
             </nav>
           </div>
-          
+
           <div className="flex items-center gap-2">
             <button
               onClick={toggle}
-              aria-label="Toggle theme"
+              aria-label="Cambiar tema claro u oscuro"
               className="h-8 w-8 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
@@ -94,7 +100,7 @@ export function Header() {
               to="/contacto"
               className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-foreground text-background text-[12px] font-medium hover:opacity-90 transition"
             >
-              Solicitar demo <ArrowUpRight className="h-3.5 w-3.5" />
+              Evaluar proyecto <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </div>

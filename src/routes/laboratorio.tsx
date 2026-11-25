@@ -1,14 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/tl/Header";
-import { FlaskConical, ChevronRight, MessageSquare, Send, Loader2 } from "lucide-react";
+import { FlaskConical, ChevronRight, MessageSquare, Send, Loader2, ArrowUpRight } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { sendChatMessage, type ChatMessage } from "@/lib/chat.server";
 
 export const Route = createFileRoute("/laboratorio")({
   head: () => ({
     meta: [
-      { title: "Laboratorio Reactivo · TensorLabs" },
-      { name: "description", content: "Exploración interactiva de modelos predictivos e impacto industrial." },
+      { title: "Laboratorio Interactivo · TensorLabs" },
+      {
+        name: "description",
+        content:
+          "Notebooks reales de Ciencia de Datos en Python y asistente AI interactivo para explorar modelos predictivos, geoestadística y optimización.",
+      },
     ],
   }),
   component: Laboratorio,
@@ -49,15 +53,14 @@ function Laboratorio() {
       <Header />
 
       <div className="flex flex-col lg:flex-row flex-1 overflow-hidden min-h-0">
-
         {/* Mobile/tablet tab bar */}
         <div className="lg:hidden shrink-0 border-b border-border/50 bg-background">
           <div className="flex items-center justify-between px-4 py-2.5 border-b border-border/30">
             <div className="flex items-center gap-2">
-              <FlaskConical className="h-4 w-4 text-glow shrink-0" />
-              <span className="text-xs font-medium text-glow">Research Lab</span>
+              <FlaskConical className="h-4 w-4 text-primary dark:text-glow shrink-0" />
+              <span className="text-xs font-medium text-primary dark:text-glow">Laboratorio · Demos reales</span>
             </div>
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-glow/20 text-glow border border-glow/30">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-glow/20 text-primary dark:text-glow border border-glow/30">
               <MessageSquare className="h-3 w-3" />
               Lab AI
             </div>
@@ -72,11 +75,16 @@ function Laboratorio() {
                   className={[
                     "shrink-0 px-3 py-2 rounded-lg border text-left transition-all duration-150",
                     isActive
-                      ? "bg-glow/10 border-glow/20"
+                      ? "bg-glow/10 border-glow/25"
                       : "border-transparent bg-muted/40 hover:bg-muted/60",
                   ].join(" ")}
                 >
-                  <span className={["text-xs font-medium whitespace-nowrap", isActive ? "text-glow" : ""].join(" ")}>
+                  <span
+                    className={[
+                      "text-xs font-medium whitespace-nowrap",
+                      isActive ? "text-primary dark:text-glow" : "",
+                    ].join(" ")}
+                  >
                     {nb.title}
                   </span>
                 </button>
@@ -88,12 +96,12 @@ function Laboratorio() {
         {/* Desktop sidebar */}
         <aside className="hidden lg:flex w-72 shrink-0 border-r border-border/50 bg-background flex-col">
           <div className="px-4 py-5 border-b border-border/50 space-y-1">
-            <div className="flex items-center gap-2 text-glow">
+            <div className="flex items-center gap-2 text-primary dark:text-glow">
               <FlaskConical className="h-4 w-4" />
-              <span className="text-sm font-medium">Research Lab</span>
+              <span className="text-sm font-medium">Laboratorio Interactivo</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Seleccioná un notebook para explorarlo en pantalla completa.
+              Ejemplos reales de análisis y modelado en Python. Seleccioná una notebook y consultale a Lab AI.
             </p>
           </div>
 
@@ -106,19 +114,22 @@ function Laboratorio() {
                   onClick={() => setSelected(nb)}
                   className={[
                     "w-full text-left px-3 py-3 rounded-lg transition-all duration-150 border",
-                    isActive
-                      ? "bg-glow/10 border-glow/20"
-                      : "border-transparent hover:bg-muted/50",
+                    isActive ? "bg-glow/10 border-glow/25" : "border-transparent hover:bg-muted/50",
                   ].join(" ")}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className={["text-sm font-medium leading-snug", isActive ? "text-glow" : ""].join(" ")}>
+                    <span
+                      className={[
+                        "text-sm font-medium leading-snug",
+                        isActive ? "text-primary dark:text-glow" : "",
+                      ].join(" ")}
+                    >
                       {nb.title}
                     </span>
                     <ChevronRight
                       className={[
                         "h-3.5 w-3.5 shrink-0 mt-0.5 transition-transform",
-                        isActive ? "text-glow rotate-90" : "text-muted-foreground/30",
+                        isActive ? "text-primary dark:text-glow rotate-90" : "text-muted-foreground/30",
                       ].join(" ")}
                     />
                   </div>
@@ -138,10 +149,17 @@ function Laboratorio() {
             })}
           </nav>
 
-          <div className="px-4 py-3 border-t border-border/50">
-            <span className="text-[10px] font-mono-data text-muted-foreground/40 uppercase tracking-widest">
-              python · jupyter
-            </span>
+          <div className="px-4 py-3.5 border-t border-border/50 space-y-2">
+            <Link
+              to="/contacto"
+              className="flex items-center justify-between text-xs font-medium text-foreground hover:text-primary dark:hover:text-glow transition"
+            >
+              <span>¿Querés esto con tus datos?</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </Link>
+            <div className="text-[10px] font-mono-data text-muted-foreground/60 uppercase tracking-widest">
+              python · jupyter · lab ai
+            </div>
           </div>
         </aside>
 
@@ -156,20 +174,17 @@ function Laboratorio() {
             />
           </main>
 
-          <ChatPanel
-            notebookFile={selected.file}
-            notebookTitle={selected.title}
-          />
+          <ChatPanel notebookFile={selected.file} notebookTitle={selected.title} />
         </div>
       </div>
 
       <footer className="shrink-0 border-t border-border/50 px-4 lg:px-6 py-2.5 flex items-center justify-between bg-background">
-        <span className="text-[10px] font-mono-data text-muted-foreground/50 uppercase tracking-widest">
-          © 2026 TensorLabs
+        <span className="text-[10px] font-mono-data text-muted-foreground/60 uppercase tracking-widest">
+          © 2026 TensorLabs · Demos técnicas
         </span>
-        <div className="flex items-center gap-3 lg:gap-4 text-[10px] font-mono-data text-muted-foreground/40">
-          <span>Uptime 99.998%</span>
-          <span className="hidden sm:inline">python · jupyter</span>
+        <div className="flex items-center gap-3 lg:gap-4 text-[10px] font-mono-data text-muted-foreground/60">
+          <span>Python · Jupyter</span>
+          <span className="hidden sm:inline">Asistente Lab AI</span>
         </div>
       </footer>
     </div>
@@ -208,7 +223,11 @@ function ChatPanel({
 
     try {
       const { reply } = await sendChatMessage({
-        data: { message: text, notebookFile, history: messages as { role: "user" | "assistant"; content: string }[] },
+        data: {
+          message: text,
+          notebookFile,
+          history: messages as { role: "user" | "assistant"; content: string }[],
+        },
       });
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
     } catch (err) {
@@ -233,14 +252,14 @@ function ChatPanel({
   const SUGGESTIONS = [
     "¿Qué modelos usa esta notebook?",
     "Explicame el concepto principal",
-    "¿Cómo interpreto los resultados?",
+    "¿Cómo se aplicaría esto a otra industria?",
   ];
 
   return (
     <div className="w-full h-80 lg:h-auto lg:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-border/50 bg-background flex flex-col">
       {/* Header */}
       <div className="px-4 py-3 border-b border-border/50 shrink-0">
-        <div className="flex items-center gap-1.5 text-glow">
+        <div className="flex items-center gap-1.5 text-primary dark:text-glow">
           <MessageSquare className="h-3.5 w-3.5" />
           <span className="text-xs font-medium">Lab AI</span>
         </div>
@@ -253,7 +272,7 @@ function ChatPanel({
           <div className="text-center py-6">
             <MessageSquare className="h-6 w-6 text-muted-foreground/30 mx-auto mb-2" />
             <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-              Preguntame sobre la notebook activa.
+              Preguntame sobre la notebook activa o cómo adaptar estos modelos a tu operación.
             </p>
             <div className="space-y-1.5">
               {SUGGESTIONS.map((q) => (
@@ -312,12 +331,13 @@ function ChatPanel({
           <button
             onClick={send}
             disabled={!input.trim() || loading}
+            aria-label="Enviar consulta"
             className="shrink-0 h-9 w-9 flex items-center justify-center rounded-lg bg-foreground text-background disabled:opacity-30 hover:opacity-80 transition-all"
           >
             <Send className="h-3.5 w-3.5" />
           </button>
         </div>
-        <p className="text-[10px] text-muted-foreground/30 mt-1.5 text-center">
+        <p className="text-[10px] text-muted-foreground/40 mt-1.5 text-center">
           Enter para enviar · Shift+Enter nueva línea
         </p>
       </div>

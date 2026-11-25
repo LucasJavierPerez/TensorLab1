@@ -8,11 +8,11 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <div className="font-mono-data text-xs text-glow mb-3">ERR · 404 · ROUTE_NOT_FOUND</div>
+        <div className="font-mono-data text-xs text-glow mb-3">ERR · 404 · RUTA NO ENCONTRADA</div>
         <h1 className="font-display text-7xl font-semibold tracking-tight">404</h1>
-        <h2 className="mt-4 font-display text-xl">Nodo no encontrado</h2>
+        <h2 className="mt-4 font-display text-xl">Página no encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          La ruta solicitada no está registrada en el grafo del sistema.
+          La dirección que buscás no existe o fue movida a otra sección.
         </p>
         <div className="mt-6">
           <Link
@@ -32,11 +32,19 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TensorLabs — Inteligencia de precisión para cada industria" },
-      { name: "description", content: "Plataforma de Inteligencia de Precisión: Ciencia de Datos y Machine Learning para Agricultura, Ganadería, Medicina, Manufactura 4.0, Tecnología y Oil & Gas." },
-      { name: "author", content: "TensorLabs" },
-      { property: "og:title", content: "TensorLabs — Inteligencia de precisión" },
-      { property: "og:description", content: "Inteligencia de precisión para sectores industriales críticos." },
+      { title: "TensorLabs — Servicios de Ciencia de Datos e IA Aplicada" },
+      {
+        name: "description",
+        content:
+          "Estudio independiente de Ciencia de Datos, Analítica & BI, Ingeniería de Datos, Machine Learning, Computer Vision y Asistentes AI para empresas y PyMEs. Río Cuarto, Córdoba · Remoto LATAM.",
+      },
+      { name: "author", content: "Lucas Pérez · TensorLabs" },
+      { property: "og:title", content: "TensorLabs — Ciencia de Datos e IA Aplicada" },
+      {
+        property: "og:description",
+        content:
+          "Transformamos datos operativos en tableros, modelos predictivos y asistentes de IA a medida para empresas y PyMEs.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
