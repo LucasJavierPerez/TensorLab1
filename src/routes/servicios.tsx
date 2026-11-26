@@ -417,13 +417,20 @@ function Servicios() {
                     ))}
                   </ul>
                   {sec.hasLabLink && (
-                    <div className="mt-5 pt-4 border-t border-border/50">
+                    <div className="mt-5 pt-4 border-t border-border/50 flex flex-wrap gap-4">
                       <Link
-                        to="/laboratorio"
+                        to="/demo-tambo"
                         className="inline-flex items-center gap-1.5 text-xs font-mono-data text-primary dark:text-glow hover:underline"
                       >
+                        Probar Demo Interactivo de Tambo
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                      <Link
+                        to="/laboratorio"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono-data text-muted-foreground hover:text-foreground hover:underline"
+                      >
                         <FlaskConical className="h-3.5 w-3.5" />
-                        Ver 4 notebooks interactivos de este sector en el Laboratorio
+                        Ver 4 notebooks en Laboratorio
                         <ArrowUpRight className="h-3 w-3" />
                       </Link>
                     </div>

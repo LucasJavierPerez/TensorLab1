@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServiciosRouteImport } from './routes/servicios'
 import { Route as LaboratorioRouteImport } from './routes/laboratorio'
 import { Route as IndustriaRouteImport } from './routes/industria'
+import { Route as DemoTamboRouteImport } from './routes/demo-tambo'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -30,6 +31,11 @@ const IndustriaRoute = IndustriaRouteImport.update({
   path: '/industria',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoTamboRoute = DemoTamboRouteImport.update({
+  id: '/demo-tambo',
+  path: '/demo-tambo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactoRoute = ContactoRouteImport.update({
   id: '/contacto',
   path: '/contacto',
@@ -44,6 +50,7 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
+  '/demo-tambo': typeof DemoTamboRoute
   '/industria': typeof IndustriaRoute
   '/laboratorio': typeof LaboratorioRoute
   '/servicios': typeof ServiciosRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
+  '/demo-tambo': typeof DemoTamboRoute
   '/industria': typeof IndustriaRoute
   '/laboratorio': typeof LaboratorioRoute
   '/servicios': typeof ServiciosRoute
@@ -59,19 +67,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
+  '/demo-tambo': typeof DemoTamboRoute
   '/industria': typeof IndustriaRoute
   '/laboratorio': typeof LaboratorioRoute
   '/servicios': typeof ServiciosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contacto' | '/industria' | '/laboratorio' | '/servicios'
+  fullPaths:
+    | '/'
+    | '/contacto'
+    | '/demo-tambo'
+    | '/industria'
+    | '/laboratorio'
+    | '/servicios'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacto' | '/industria' | '/laboratorio' | '/servicios'
+  to:
+    | '/'
+    | '/contacto'
+    | '/demo-tambo'
+    | '/industria'
+    | '/laboratorio'
+    | '/servicios'
   id:
     | '__root__'
     | '/'
     | '/contacto'
+    | '/demo-tambo'
     | '/industria'
     | '/laboratorio'
     | '/servicios'
@@ -80,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
+  DemoTamboRoute: typeof DemoTamboRoute
   IndustriaRoute: typeof IndustriaRoute
   LaboratorioRoute: typeof LaboratorioRoute
   ServiciosRoute: typeof ServiciosRoute
@@ -108,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo-tambo': {
+      id: '/demo-tambo'
+      path: '/demo-tambo'
+      fullPath: '/demo-tambo'
+      preLoaderRoute: typeof DemoTamboRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contacto': {
       id: '/contacto'
       path: '/contacto'
@@ -128,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
+  DemoTamboRoute: DemoTamboRoute,
   IndustriaRoute: IndustriaRoute,
   LaboratorioRoute: LaboratorioRoute,
   ServiciosRoute: ServiciosRoute,
