@@ -5,14 +5,17 @@ import { useTheme } from "../theme-provider";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 
 type NavItem = {
-  to: "/" | "/servicios" | "/laboratorio" | "/contacto";
+  to: "/" | "/servicios" | "/demo-tambo" | "/demo-agro" | "/laboratorio" | "/contacto";
   label: string;
   exact?: boolean;
+  highlight?: boolean;
 };
 
 const navLinks: NavItem[] = [
   { to: "/", label: "Inicio", exact: true },
   { to: "/servicios", label: "Servicios" },
+  { to: "/demo-tambo", label: "Demo Tambo", highlight: true },
+  { to: "/demo-agro", label: "Demo Agro", highlight: true },
   { to: "/laboratorio", label: "Laboratorio" },
   { to: "/contacto", label: "Contacto" },
 ];
@@ -22,38 +25,43 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="glass-strong border-b border-border/60">
-        <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-4 md:px-6">
-          <div className="flex items-center gap-4 md:gap-8">
-            <div className="md:hidden">
+      <div className="glass-strong border-b border-border/70">
+        <div className="mx-auto flex h-15 max-w-[1400px] items-center justify-between px-4 md:px-6">
+          <div className="flex items-center gap-4 lg:gap-7">
+            <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
                   <button
                     aria-label="Abrir menú"
-                    className="h-8 w-8 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition"
+                    className="h-9 w-9 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition"
                   >
                     <Menu className="h-4 w-4" />
                   </button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-[280px] bg-background border-r-border/60">
+                <SheetContent side="left" className="p-0 w-[290px] bg-background border-r-border/70">
                   <div className="flex flex-col h-full">
-                    <div className="h-14 border-b border-border/60 flex items-center px-6">
+                    <div className="h-15 border-b border-border/70 flex items-center px-6">
                       <Logo />
                     </div>
-                    <nav className="flex-1 p-6 flex flex-col gap-2">
+                    <nav className="flex-1 p-5 flex flex-col gap-1.5">
                       {navLinks.map((link) => (
                         <SheetClose asChild key={link.label}>
                           <Link
                             to={link.to}
                             activeOptions={link.exact ? { exact: true } : undefined}
-                            className="flex items-center h-10 px-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/30 transition text-sm font-medium"
-                            activeProps={{ className: "text-foreground bg-accent/50" }}
+                            className="flex items-center justify-between h-10 px-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/40 transition text-sm font-medium"
+                            activeProps={{ className: "text-foreground bg-accent/60 font-semibold" }}
                           >
-                            {link.label}
+                            <span>{link.label}</span>
+                            {link.highlight && (
+                              <span className="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-glow/15 text-primary dark:text-glow">
+                                INTERACTIVO
+                              </span>
+                            )}
                           </Link>
                         </SheetClose>
                       ))}
-                      <div className="pt-4 mt-4 border-t border-border/60">
+                      <div className="pt-4 mt-4 border-t border-border/70">
                         <SheetClose asChild>
                           <Link
                             to="/contacto"
@@ -73,14 +81,21 @@ export function Header() {
               <Logo />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1 text-[13px]">
+            <nav className="hidden lg:flex items-center gap-1 text-sm">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
                   activeOptions={link.exact ? { exact: true } : undefined}
-                  className="px-3 py-1.5 rounded-md text-muted-foreground hover:text-foreground transition"
-                  activeProps={{ className: "px-3 py-1.5 rounded-md text-foreground bg-accent/50 font-medium" }}
+                  className={[
+                    "px-3 py-1.5 rounded-md transition font-medium",
+                    link.highlight
+                      ? "text-primary dark:text-glow hover:bg-accent/50"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
+                  ].join(" ")}
+                  activeProps={{
+                    className: "px-3 py-1.5 rounded-md text-foreground bg-accent/70 font-semibold",
+                  }}
                 >
                   {link.label}
                 </Link>
@@ -92,13 +107,13 @@ export function Header() {
             <button
               onClick={toggle}
               aria-label="Cambiar tema claro u oscuro"
-              className="h-8 w-8 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition"
+              className="h-9 w-9 grid place-items-center rounded-md border border-border hover:bg-accent/50 transition"
             >
-              {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
             <Link
               to="/contacto"
-              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-md bg-foreground text-background text-[12px] font-medium hover:opacity-90 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-foreground text-background text-[13px] font-medium hover:opacity-90 transition"
             >
               Evaluar proyecto <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>

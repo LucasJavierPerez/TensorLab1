@@ -8,9 +8,11 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <div className="font-mono-data text-xs text-glow mb-3">ERR · 404 · RUTA NO ENCONTRADA</div>
-        <h1 className="font-display text-7xl font-semibold tracking-tight">404</h1>
-        <h2 className="mt-4 font-display text-xl">Página no encontrada</h2>
+        <div className="font-mono-data text-xs text-primary dark:text-glow mb-3">
+          ERR · 404 · RUTA NO ENCONTRADA
+        </div>
+        <h1 className="font-display text-7xl font-bold tracking-tight">404</h1>
+        <h2 className="mt-4 font-display text-xl font-semibold">Página no encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           La dirección que buscás no existe o fue movida a otra sección.
         </p>
@@ -49,6 +51,12 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700&display=swap",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: faviconUrl },
     ],

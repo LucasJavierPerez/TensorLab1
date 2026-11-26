@@ -420,9 +420,16 @@ function Servicios() {
                     <div className="mt-5 pt-4 border-t border-border/50 flex flex-wrap gap-4">
                       <Link
                         to="/demo-tambo"
-                        className="inline-flex items-center gap-1.5 text-xs font-mono-data text-primary dark:text-glow hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono-data text-primary dark:text-glow hover:underline font-medium"
                       >
-                        Probar Demo Interactivo de Tambo
+                        Probar Demo Tambo
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                      <Link
+                        to="/demo-agro"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono-data text-primary dark:text-glow hover:underline font-medium"
+                      >
+                        Probar Demo Agro
                         <ArrowUpRight className="h-3 w-3" />
                       </Link>
                       <Link
@@ -430,7 +437,7 @@ function Servicios() {
                         className="inline-flex items-center gap-1.5 text-xs font-mono-data text-muted-foreground hover:text-foreground hover:underline"
                       >
                         <FlaskConical className="h-3.5 w-3.5" />
-                        Ver 4 notebooks en Laboratorio
+                        Ver notebooks en Laboratorio
                         <ArrowUpRight className="h-3 w-3" />
                       </Link>
                     </div>
