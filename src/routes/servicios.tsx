@@ -11,6 +11,7 @@ import {
   GraduationCap,
   HeartPulse,
   LineChart,
+  Moon,
   Sprout,
   TrendingUp,
 } from "lucide-react";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/servicios")({
       {
         name: "description",
         content:
-          "Analítica & BI, Ingeniería de Datos, Machine Learning, Asistentes AI/RAG, Computer Vision y Capacitación para empresas y PyMEs.",
+          "Analítica & BI, Analista Nocturno y Chat Privado con IA sobre tu base SQL/ERP, Ingeniería de Datos, Machine Learning, Computer Vision y Capacitación para empresas y PyMEs.",
       },
     ],
   }),
@@ -48,6 +49,8 @@ const DETAILED_SERVICES: {
   deliverable: string;
   timeline: string;
   demoLink?: "/laboratorio";
+  caseLink?: boolean;
+  analistaLink?: boolean;
 }[] = [
   {
     id: "analitica",
@@ -66,8 +69,28 @@ const DETAILED_SERVICES: {
     timeline: "2 a 4 semanas",
   },
   {
-    id: "ingenieria",
+    id: "asistentes-ai",
     code: "SRV · 02",
+    tag: "En producción · IA Privada",
+    icon: Bot,
+    title: "Analista Nocturno & Chat Privado con IA",
+    when: "Cuando querés consultar tu base SQL/ERP en lenguaje natural y recibir cada mañana un diagnóstico automático verificado, sin exponer datos sensibles a nubes públicas.",
+    items: [
+      "Chat interno Text-to-SQL y RAG sobre bases operativas, manuales y reportes",
+      "Turno Noche automatizado: auditoría diaria, alertas tempranas y proyección de cierre mensual",
+      "Cálculo 100 % en código + revisión cruzada + verificador determinista de cifras (cero alucinaciones)",
+      "Despliegue en infraestructura privada dedicada (servidor administrado con VPN o equipo propio), sin APIs públicas ni costo variable por token",
+      "Compuerta de calidad con evaluaciones reales y tests anti-regresión antes de cada actualización",
+    ],
+    deliverable: "Asistente privado + Turno Noche productivo + suite de evaluación",
+    timeline: "3 a 6 semanas",
+    demoLink: "/laboratorio",
+    caseLink: true,
+    analistaLink: true,
+  },
+  {
+    id: "ingenieria",
+    code: "SRV · 03",
     tag: "Base escalable",
     icon: Database,
     title: "Ingeniería de Datos & Automatización",
@@ -83,7 +106,7 @@ const DETAILED_SERVICES: {
   },
   {
     id: "predictivo",
-    code: "SRV · 03",
+    code: "SRV · 04",
     tag: "Machine Learning",
     icon: LineChart,
     title: "Modelado Predictivo & Optimización",
@@ -96,23 +119,6 @@ const DETAILED_SERVICES: {
     ],
     deliverable: "Modelo validado con métricas claras + integración operativa",
     timeline: "3 a 6 semanas",
-    demoLink: "/laboratorio",
-  },
-  {
-    id: "asistentes-ai",
-    code: "SRV · 04",
-    tag: "IA Generativa aplicada",
-    icon: Bot,
-    title: "Asistentes AI & RAG sobre Datos Propios",
-    when: "Cuando necesitás que tu equipo consulte documentos técnicos, reportes o bases en lenguaje natural.",
-    items: [
-      "Asistentes privados conectados a PDFs, manuales, catálogos o bases SQL",
-      "Arquitectura RAG para respuestas trazables con citas a tus fuentes",
-      "Extracción estructurada de información desde facturas, informes o formularios",
-      "Integración en web interna o flujos de trabajo existentes",
-    ],
-    deliverable: "Asistente funcional desplegado sobre tu contexto",
-    timeline: "2 a 4 semanas",
     demoLink: "/laboratorio",
   },
   {
@@ -152,24 +158,27 @@ const DETAILED_SERVICES: {
 const MODALITIES = [
   {
     num: "01",
-    title: "Diagnóstico & Hoja de Ruta",
-    duration: "1 a 2 semanas",
-    desc: "Relevamos tus fuentes actuales, evaluamos calidad de datos y definimos un plan concreto ordenado por impacto de negocio y esfuerzo técnico.",
-    ideal: "Ideal si tenés datos desordenados y querés claridad antes de invertir.",
+    title: "Auditoría de Datos & Preparación para IA",
+    duration: "1 a 2 semanas · Precio cerrado",
+    desc: "Entregable fijo con mapa de fuentes, errores detectados, criterios de negocio y roadmap priorizado por ROI.",
+    ideal:
+      "Ideal si tenés datos desordenados y querés claridad antes de invertir. Se arranca con una charla inicial de 30 min sin cargo.",
   },
   {
     num: "02",
-    title: "Piloto / Prueba de Concepto",
+    title: "Piloto Productivo (Tablero o Analista Nocturno)",
     duration: "2 a 4 semanas",
-    desc: "Construimos una versión funcional (tablero, automatización, modelo o asistente AI) usando tus datos reales para comprobar resultados concretos.",
-    ideal: "Ideal para validar retorno rápido con presupuesto acotado.",
+    desc: "Primera versión funcional sobre tus datos reales con métricas claras antes de escalar.",
+    ideal:
+      "Ideal para validar retorno rápido con alcance acotado y pasar a producción solo si los números lo justifican.",
   },
   {
     num: "03",
-    title: "Desarrollo o Acompañamiento Mensual",
-    duration: "Por proyecto o retainer",
-    desc: "Implementamos soluciones completas en producción o actuamos como tu área externa de Ciencia de Datos con entregas continuas cada mes.",
-    ideal: "Ideal para PyMEs que necesitan capacidad senior sin sumar estructura fija.",
+    title: "Data Lead Fraccional (Abono mensual)",
+    duration: "Retainer mensual · Sin estructura fija",
+    desc: "Mantenimiento del Turno Noche y los tableros, nuevas métricas, auditoría de calidad/IA y acompañamiento directo a dirección.",
+    ideal:
+      "Ideal para PyMEs que necesitan criterio senior en datos e IA sin sumar estructura fija.",
   },
 ];
 
@@ -214,14 +223,16 @@ const SECTORS = [
   {
     icon: HeartPulse,
     name: "Salud & Servicios Profesionales",
-    badge: "Automatización y gestión",
+    badge: "Caso real en producción",
     image: indMedicina,
     cases: [
+      "Asistente Text-to-SQL y auditoría nocturna privada sobre turnos, asistencias y facturación (Ley 25.326)",
       "Analítica de turnos, demanda operativa y ocupación de recursos",
       "Extracción automatizada de datos desde informes, planillas y PDFs",
       "Asistentes AI internos sobre protocolos, normativa o documentación",
       "Tableros de seguimiento de gestión para dirección",
     ],
+    hasCaseLink: true,
   },
 ];
 
@@ -239,7 +250,9 @@ function Servicios() {
             <span className="italic font-medium text-glow-green">generar impacto operativo</span>.
           </h1>
           <p className="mt-6 text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
-            Cada servicio incluye un preview interactivo para que veas exactamente qué tipo de solución construimos: desde tableros y automatizaciones hasta modelos predictivos, visión por computadora y copilotos de IA.
+            Cada servicio incluye un preview interactivo para que veas exactamente qué tipo de
+            solución construimos: desde tableros y automatizaciones hasta modelos predictivos,
+            visión por computadora y copilotos de IA.
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
             {DETAILED_SERVICES.map((s) => (
@@ -288,7 +301,10 @@ function Servicios() {
                     <div className="label-tag">Qué incluye</div>
                     <ul className="space-y-1.5">
                       {srv.items.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-sm text-foreground/90">
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-sm text-foreground/90"
+                        >
                           <Check className="h-4 w-4 text-primary dark:text-glow shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
@@ -301,7 +317,9 @@ function Servicios() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="glass rounded-lg p-3">
                       <div className="label-tag mb-1">Entregable típico</div>
-                      <div className="text-xs text-foreground leading-relaxed">{srv.deliverable}</div>
+                      <div className="text-xs text-foreground leading-relaxed">
+                        {srv.deliverable}
+                      </div>
                     </div>
                     <div className="glass rounded-lg p-3">
                       <div className="label-tag mb-1">Plazo orientativo</div>
@@ -319,6 +337,24 @@ function Servicios() {
                     >
                       Consultar por este servicio <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
+                    {srv.analistaLink && (
+                      <Link
+                        to="/analista-nocturno"
+                        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md border border-primary/50 bg-glow/15 text-xs font-medium text-primary dark:text-glow hover:bg-glow/25 transition"
+                      >
+                        <Moon className="h-3.5 w-3.5" />
+                        Abrir página y demo interactiva <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
+                    {srv.caseLink && (
+                      <Link
+                        to="/"
+                        hash="caso-real"
+                        className="inline-flex items-center gap-1.5 h-9 px-4 rounded-md border border-glow/40 bg-glow/10 text-xs text-primary dark:text-glow hover:bg-glow/20 transition"
+                      >
+                        Ver caso real anonimizado <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    )}
                     {srv.demoLink && (
                       <Link
                         to={srv.demoLink}
@@ -353,13 +389,18 @@ function Servicios() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {MODALITIES.map((m) => (
-              <div key={m.num} className="glass-strong rounded-xl p-6 flex flex-col justify-between">
+              <div
+                key={m.num}
+                className="glass-strong rounded-xl p-6 flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="font-mono-data text-xs text-primary dark:text-glow font-semibold">
                       OPCIÓN {m.num}
                     </span>
-                    <span className="text-[11px] font-mono-data text-muted-foreground">{m.duration}</span>
+                    <span className="text-[11px] font-mono-data text-muted-foreground">
+                      {m.duration}
+                    </span>
                   </div>
                   <h3 className="font-display text-xl mb-2">{m.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p>
@@ -382,7 +423,8 @@ function Servicios() {
               Casos de uso reales que resolvemos
             </h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              Cada sector tiene sus variables, pero los fundamentos de datos y modelado son transversales. Estos son los problemas donde más rápido se ve el retorno.
+              Cada sector tiene sus variables, pero los fundamentos de datos y modelado son
+              transversales. Estos son los problemas donde más rápido se ve el retorno.
             </p>
           </div>
 
@@ -416,6 +458,18 @@ function Servicios() {
                       </li>
                     ))}
                   </ul>
+                  {sec.hasCaseLink && (
+                    <div className="mt-5 pt-4 border-t border-border/50">
+                      <Link
+                        to="/"
+                        hash="caso-real"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono-data text-primary dark:text-glow hover:underline font-medium"
+                      >
+                        Ver caso real anonimizado
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+                  )}
                   {sec.hasLabLink && (
                     <div className="mt-5 pt-4 border-t border-border/50 flex flex-wrap gap-4">
                       <Link
@@ -450,9 +504,12 @@ function Servicios() {
           <div className="mt-12 glass-strong rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <div className="label-tag mb-1">¿Tu caso no está en la lista?</div>
-              <div className="font-display text-2xl">Evaluamos la viabilidad técnica con tus datos reales</div>
+              <div className="font-display text-2xl">
+                Evaluamos la viabilidad técnica con tus datos reales
+              </div>
               <p className="text-sm text-muted-foreground mt-1">
-                Escribime y vemos en una llamada inicial qué se puede construir y qué retorno esperar.
+                Escribime y vemos en una llamada inicial qué se puede construir y qué retorno
+                esperar.
               </p>
             </div>
             <Link

@@ -9,9 +9,9 @@ import {
   FileSpreadsheet,
   FileText,
   FlaskConical,
+  Moon,
   Play,
   RefreshCw,
-  Sparkles,
   Terminal,
 } from "lucide-react";
 
@@ -155,7 +155,9 @@ function AnalyticsPreview() {
           <span className="text-[10px] font-mono-data text-muted-foreground uppercase">
             Evolución de contribución ({period})
           </span>
-          <span className="text-[10px] font-mono-data text-primary dark:text-glow">Índice base 100</span>
+          <span className="text-[10px] font-mono-data text-primary dark:text-glow">
+            Índice base 100
+          </span>
         </div>
         <div className="flex items-end gap-2 h-24 pt-2">
           {current.bars.map((b) => (
@@ -342,7 +344,9 @@ function PredictivePreview() {
 
   const histPath = HIST_VALUES.map((v, i) => `${i === 0 ? "M" : "L"}${xAt(i)},${yAt(v)}`).join(" ");
   const startIdx = HIST_VALUES.length - 1;
-  const fcPoints = [HIST_VALUES[startIdx], ...cur.forecast].map((v, i) => [xAt(startIdx + i), yAt(v)] as const);
+  const fcPoints = [HIST_VALUES[startIdx], ...cur.forecast].map(
+    (v, i) => [xAt(startIdx + i), yAt(v)] as const,
+  );
   const fcPath = fcPoints.map((p, i) => `${i === 0 ? "M" : "L"}${p[0]},${p[1]}`).join(" ");
 
   const upper = fcPoints.map((p, i) => [p[0], p[1] - (i === 0 ? 0 : cur.band + i * 1.1)]);
@@ -393,9 +397,20 @@ function PredictivePreview() {
             strokeDasharray="3 3"
           />
           <path d={bandPath} fill="var(--glow)" fillOpacity="0.16" />
-          <path d={histPath} fill="none" stroke="var(--foreground)" strokeWidth="1.8" strokeOpacity="0.7" />
+          <path
+            d={histPath}
+            fill="none"
+            stroke="var(--foreground)"
+            strokeWidth="1.8"
+            strokeOpacity="0.7"
+          />
           <path d={fcPath} fill="none" stroke="var(--glow)" strokeWidth="2" strokeDasharray="4 3" />
-          <circle cx={fcPoints[fcPoints.length - 1][0]} cy={fcPoints[fcPoints.length - 1][1]} r="3" fill="var(--glow)" />
+          <circle
+            cx={fcPoints[fcPoints.length - 1][0]}
+            cy={fcPoints[fcPoints.length - 1][1]}
+            r="3"
+            fill="var(--glow)"
+          />
         </svg>
         <div className="flex items-center justify-between text-[10px] font-mono-data text-muted-foreground mt-1">
           <span>Observado</span>
@@ -420,8 +435,87 @@ function PredictivePreview() {
   );
 }
 
-/* 4. Asistentes AI & RAG sobre Datos Propios */
-const RAG_EXAMPLES = [
+/* 4. Analista Nocturno & Chat Privado con IA */
+const NIGHT_SHIFT = {
+  salud: {
+    label: "Salud & Gestión",
+    context: "Centro de salud y rehabilitación · 2 áreas operativas",
+    findings: [
+      {
+        title: "Ausentismo en Kinesiología: 14,2 % ayer",
+        detail:
+          "Contra 8,9 % promedio de las últimas 8 semanas (+5,3 pp). Concentrado en 2 franjas de la tarde.",
+        pills: ["SQL verificado", "0 PII al modelo"],
+      },
+      {
+        title: "Huecos de carga: 3 profesionales sin registrar asistencias",
+        detail:
+          "11 turnos cerrados sin asistencia cargada; impactan en la facturación a obras sociales del mes.",
+        pills: ["SQL verificado", "Cifras 100 %"],
+      },
+      {
+        title: "Proyección de cierre mensual: 1.840 prestaciones",
+        detail: "Banda de error ±1 MAE = ±62 según backtesting de los últimos 6 cierres.",
+        pills: ["Backtest ±1 MAE", "0 PII al modelo"],
+      },
+    ],
+  },
+  distribuidora: {
+    label: "Distribuidora",
+    context: "Distribuidora mayorista · ERP + planillas de reparto",
+    findings: [
+      {
+        title: "Quiebre de stock en 6 SKUs de alta rotación",
+        detail:
+          "Cobertura de 1,8 días vs. 6,5 días promedio de las últimas 8 semanas. Reposición sugerida antes del jueves.",
+        pills: ["SQL verificado", "Cifras 100 %"],
+      },
+      {
+        title: "Margen de la zona Sur: -2,4 pp vs. semana anterior",
+        detail: "Explicado por flete (+9 %) y descuentos fuera de lista en 14 pedidos.",
+        pills: ["SQL verificado", "Revisor: sin contradicciones"],
+      },
+      {
+        title: "Proyección de facturación mensual: 100 % ± 4 %",
+        detail:
+          "Banda ±1 MAE del backtest sobre los últimos 6 meses; hoy viene 3,1 % por debajo del ritmo esperado.",
+        pills: ["Backtest ±1 MAE"],
+      },
+    ],
+  },
+  industria: {
+    label: "Industria / Planta",
+    context: "Planta de producción · MES + registros de calidad",
+    findings: [
+      {
+        title: "Paradas no programadas en Línea 3: 94 min ayer",
+        detail:
+          "Contra 31 min promedio de las últimas 6 semanas. Causa más frecuente: cambio de formato.",
+        pills: ["SQL verificado", "Cifras 100 %"],
+      },
+      {
+        title: "Rechazo de calidad en turno noche: 3,8 %",
+        detail:
+          "Supera el umbral de 2,5 % definido por planta. 4 de 5 lotes afectados comparten la misma materia prima.",
+        pills: ["SQL verificado", "Revisor: sin contradicciones"],
+      },
+      {
+        title: "Proyección de producción mensual: 96 % del plan",
+        detail: "Banda ±1 MAE del backtest = ±2,7 pp. Brecha concentrada en la segunda quincena.",
+        pills: ["Backtest ±1 MAE"],
+      },
+    ],
+  },
+} as const;
+
+const NIGHT_STATUS = [
+  "Cálculo Python",
+  "LLM local",
+  "Revisor",
+  "Cifras verificadas: 100%",
+] as const;
+
+const CHAT_EXAMPLES = [
   {
     q: "¿Qué línea perdió margen en Q3?",
     a: "La línea Distribución Sur redujo su margen en 3.2 pp por aumento en costo logístico (+11%) y descuentos comerciales no compensados.",
@@ -437,67 +531,181 @@ const RAG_EXAMPLES = [
     a: "Si el sensor supera 8 °C por más de 15 minutos, aislar el lote afectado, registrar ticket en sistema y notificar a control de calidad antes de liberar despacho.",
     sources: ["Manual_Calidad_v4.pdf · p.18"],
   },
+  {
+    q: "¿Cuántos pedidos quedaron sin facturar este mes?",
+    a: "Hay 37 pedidos entregados sin factura emitida, por un total de 4,2 % del volumen del mes. 29 corresponden a 3 clientes con facturación semanal.",
+    sources: ["SQL · pedidos ⨝ facturas (solo lectura)", "Reglas_Facturacion.pdf · p.4"],
+  },
 ] as const;
 
+function VerifiedPill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-glow/10 border border-glow/30 text-[9px] font-mono-data text-primary dark:text-glow">
+      <CheckCircle2 className="h-2.5 w-2.5" />
+      {children}
+    </span>
+  );
+}
+
 function RagAssistantPreview() {
+  const [tab, setTab] = useState<"noche" | "chat">("noche");
+  const [industry, setIndustry] = useState<keyof typeof NIGHT_SHIFT>("salud");
   const [selected, setSelected] = useState(0);
-  const current = RAG_EXAMPLES[selected];
+  const night = NIGHT_SHIFT[industry];
+  const chat = CHAT_EXAMPLES[selected];
 
   return (
     <PreviewShell
-      label="Preview · Copiloto RAG con citas"
+      label="Preview · Analista Nocturno & Chat Privado"
       right={
-        <span className="inline-flex items-center gap-1 text-[10px] font-mono-data text-primary dark:text-glow">
-          <Sparkles className="h-2.5 w-2.5" /> Trazable
-        </span>
-      }
-    >
-      <div className="flex flex-wrap gap-1.5">
-        {RAG_EXAMPLES.map((item, idx) => (
-          <button
-            key={item.q}
-            type="button"
-            onClick={() => setSelected(idx)}
-            className={[
-              "px-2.5 py-1 rounded-md text-[10px] text-left border transition",
-              selected === idx
-                ? "border-glow/50 bg-glow/10 text-foreground font-medium"
-                : "border-border/60 bg-card/40 text-muted-foreground hover:text-foreground",
-            ].join(" ")}
-          >
-            {item.q}
-          </button>
-        ))}
-      </div>
-
-      <div className="rounded-lg border border-border/60 bg-card/50 p-3 space-y-2.5">
-        <div className="flex items-start gap-2">
-          <Bot className="h-3.5 w-3.5 text-primary dark:text-glow shrink-0 mt-0.5" />
-          <p className="text-xs text-foreground/90 leading-relaxed">{current.a}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border/50">
-          <span className="text-[10px] font-mono-data text-muted-foreground">Fuentes:</span>
-          {current.sources.map((src) => (
-            <span
-              key={src}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-muted/70 text-[10px] font-mono-data text-foreground/85"
+        <div className="flex items-center gap-1">
+          {(
+            [
+              { id: "noche", label: "Turno Noche · 07:00", icon: Moon },
+              { id: "chat", label: "Chat de día · SQL & Docs", icon: Bot },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id)}
+              className={[
+                "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono-data transition",
+                tab === t.id
+                  ? "bg-foreground text-background font-medium"
+                  : "text-muted-foreground hover:text-foreground",
+              ].join(" ")}
             >
-              <FileText className="h-2.5 w-2.5 text-primary dark:text-glow" />
-              {src}
-            </span>
+              <t.icon className="h-2.5 w-2.5" />
+              <span className="hidden sm:inline">{t.label}</span>
+              <span className="sm:hidden">{t.id === "noche" ? "Noche" : "Chat"}</span>
+            </button>
           ))}
         </div>
-      </div>
+      }
+    >
+      {tab === "noche" ? (
+        <>
+          <div className="flex flex-wrap gap-1.5">
+            {(Object.keys(NIGHT_SHIFT) as (keyof typeof NIGHT_SHIFT)[]).map((k) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setIndustry(k)}
+                className={[
+                  "px-2.5 py-1 rounded-md text-[10px] border transition",
+                  industry === k
+                    ? "border-glow/50 bg-glow/10 text-foreground font-medium"
+                    : "border-border/60 bg-card/40 text-muted-foreground hover:text-foreground",
+                ].join(" ")}
+              >
+                {NIGHT_SHIFT[k].label}
+              </button>
+            ))}
+          </div>
 
-      <div className="flex items-center justify-between text-[10px] font-mono-data">
-        <span className="text-muted-foreground">Sin alucinaciones · sobre tus archivos</span>
-        <Link
-          to="/laboratorio"
-          className="inline-flex items-center gap-1 text-primary dark:text-glow hover:underline"
-        >
-          Probar Lab AI en vivo <ArrowUpRight className="h-3 w-3" />
-        </Link>
-      </div>
+          <div className="flex flex-wrap items-center gap-1 text-[9px] font-mono-data text-muted-foreground">
+            {NIGHT_STATUS.map((st, i) => (
+              <span key={st} className="inline-flex items-center gap-1">
+                <span
+                  className={
+                    i === NIGHT_STATUS.length - 1 ? "text-primary dark:text-glow font-medium" : ""
+                  }
+                >
+                  {st}
+                </span>
+                {i < NIGHT_STATUS.length - 1 && <ArrowRight className="h-2.5 w-2.5" />}
+              </span>
+            ))}
+          </div>
+
+          <div className="rounded-lg border border-border/60 bg-card/50 p-3 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 text-[10px] font-mono-data">
+              <span className="text-primary dark:text-glow font-medium">
+                INFORME 07:00 · HALLAZGOS
+              </span>
+              <span className="text-muted-foreground truncate">{night.context}</span>
+            </div>
+            <ol className="space-y-2.5">
+              {night.findings.map((f, idx) => (
+                <li key={f.title} className="flex items-start gap-2">
+                  <span className="font-mono-data text-[10px] text-primary dark:text-glow mt-0.5">
+                    0{idx + 1}
+                  </span>
+                  <div className="space-y-1">
+                    <div className="text-xs font-medium text-foreground leading-snug">
+                      {f.title}
+                    </div>
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">{f.detail}</p>
+                    <div className="flex flex-wrap gap-1">
+                      {f.pills.map((p) => (
+                        <VerifiedPill key={p}>{p}</VerifiedPill>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="text-[10px] font-mono-data text-muted-foreground">
+            Infraestructura privada · Sin APIs públicas · Costo de tokens: USD 0 · Ejemplos
+            ilustrativos
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-1.5">
+            {CHAT_EXAMPLES.map((item, idx) => (
+              <button
+                key={item.q}
+                type="button"
+                onClick={() => setSelected(idx)}
+                className={[
+                  "px-2.5 py-1 rounded-md text-[10px] text-left border transition",
+                  selected === idx
+                    ? "border-glow/50 bg-glow/10 text-foreground font-medium"
+                    : "border-border/60 bg-card/40 text-muted-foreground hover:text-foreground",
+                ].join(" ")}
+              >
+                {item.q}
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-lg border border-border/60 bg-card/50 p-3 space-y-2.5">
+            <div className="flex items-start gap-2">
+              <Bot className="h-3.5 w-3.5 text-primary dark:text-glow shrink-0 mt-0.5" />
+              <p className="text-xs text-foreground/90 leading-relaxed">{chat.a}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border/50">
+              <span className="text-[10px] font-mono-data text-muted-foreground">Fuentes:</span>
+              {chat.sources.map((src) => (
+                <span
+                  key={src}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-muted/70 text-[10px] font-mono-data text-foreground/85"
+                >
+                  <FileText className="h-2.5 w-2.5 text-primary dark:text-glow" />
+                  {src}
+                </span>
+              ))}
+              <VerifiedPill>Verificado</VerifiedPill>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[10px] font-mono-data">
+            <span className="text-muted-foreground">
+              Respuestas trazables · sobre tus archivos y tu base
+            </span>
+            <Link
+              to="/laboratorio"
+              className="inline-flex items-center gap-1 text-primary dark:text-glow hover:underline"
+            >
+              Probar Lab AI en vivo <ArrowUpRight className="h-3 w-3" />
+            </Link>
+          </div>
+        </>
+      )}
     </PreviewShell>
   );
 }
@@ -549,16 +757,27 @@ function VisionPreview() {
             className="w-full h-full object-cover"
           />
           <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between px-2.5 py-1 rounded-md glass-strong text-[10px] font-mono-data">
-            <span className="text-primary dark:text-glow font-medium">YOLO · DETECCIÓN + CONTEO</span>
+            <span className="text-primary dark:text-glow font-medium">
+              YOLO · DETECCIÓN + CONTEO
+            </span>
             <span className="text-muted-foreground">Edge / Cloud</span>
           </div>
         </div>
       ) : (
         <div className="space-y-2">
           {[
-            { t: "Conteo automático", d: "Hacienda, pallets, bultos o vehículos en ingreso/egreso con cámara fija." },
-            { t: "Control de calidad visual", d: "Detección de defectos, piezas faltantes o etiquetas en línea de producción." },
-            { t: "Monitoreo satelital / drone", d: "Índices NDVI, mapeo de malezas o seguimiento de obra." },
+            {
+              t: "Conteo automático",
+              d: "Hacienda, pallets, bultos o vehículos en ingreso/egreso con cámara fija.",
+            },
+            {
+              t: "Control de calidad visual",
+              d: "Detección de defectos, piezas faltantes o etiquetas en línea de producción.",
+            },
+            {
+              t: "Monitoreo satelital / drone",
+              d: "Índices NDVI, mapeo de malezas o seguimiento de obra.",
+            },
           ].map((c) => (
             <div key={c.t} className="rounded-lg border border-border/60 bg-card/50 p-2.5">
               <div className="text-xs font-medium text-foreground">{c.t}</div>

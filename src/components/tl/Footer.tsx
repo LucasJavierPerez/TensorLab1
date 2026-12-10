@@ -4,19 +4,29 @@ import { ArrowUpRight, MessageCircle, MapPin } from "lucide-react";
 
 const serviceLinks = [
   { label: "Analítica de Datos & BI", hash: "analitica" },
+  { label: "Analista Nocturno & IA Privada", hash: "asistentes-ai" },
   { label: "Ingeniería de Datos & ETL", hash: "ingenieria" },
   { label: "Modelado Predictivo & ML", hash: "predictivo" },
-  { label: "Asistentes AI / RAG", hash: "asistentes-ai" },
   { label: "Computer Vision & Sensores", hash: "vision" },
   { label: "Capacitación & Mentoría", hash: "capacitacion" },
 ];
 
 const exploreLinks: {
   label: string;
-  to: "/" | "/servicios" | "/demo-tambo" | "/demo-agro" | "/laboratorio" | "/contacto";
+  to:
+    | "/"
+    | "/servicios"
+    | "/analista-nocturno"
+    | "/demo-tambo"
+    | "/demo-agro"
+    | "/laboratorio"
+    | "/contacto";
+  hash?: string;
 }[] = [
   { label: "Inicio", to: "/" },
   { label: "Servicios y aplicaciones", to: "/servicios" },
+  { label: "Analista Nocturno · Demo", to: "/analista-nocturno" },
+  { label: "Caso real en producción", to: "/", hash: "caso-real" },
   { label: "Demo Interactivo · Tambo", to: "/demo-tambo" },
   { label: "Demo Interactivo · Agro", to: "/demo-agro" },
   { label: "Laboratorio Python & AI", to: "/laboratorio" },
@@ -31,7 +41,8 @@ export function Footer() {
           <div className="col-span-12 md:col-span-4 space-y-4">
             <Logo />
             <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
-              Estudio independiente de Ciencia de Datos e IA aplicada. Transformamos datos operativos en tableros, automatizaciones y modelos predictivos a medida.
+              Estudio independiente de Ciencia de Datos e IA aplicada. Transformamos datos
+              operativos en tableros, automatizaciones y modelos predictivos a medida.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-mono-data">
               <span className="pulse-dot" />
@@ -61,9 +72,10 @@ export function Footer() {
             <div className="label-tag">Explorar</div>
             <ul className="space-y-2 text-sm">
               {exploreLinks.map((it) => (
-                <li key={it.to}>
+                <li key={`${it.to}${it.hash ?? ""}`}>
                   <Link
                     to={it.to}
+                    hash={it.hash}
                     className="text-foreground/85 hover:text-primary dark:hover:text-glow transition inline-flex items-center gap-1"
                   >
                     {it.label} <ArrowUpRight className="h-3 w-3 shrink-0" />
@@ -78,7 +90,8 @@ export function Footer() {
             <div className="space-y-2.5 text-sm">
               <div className="text-foreground font-semibold">Lucas Pérez</div>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Fundador & Data Scientist. Trato directo sin intermediarios para proyectos en Argentina y LATAM.
+                Fundador & Data Scientist. Trato directo sin intermediarios para proyectos en
+                Argentina y LATAM.
               </p>
               <div className="flex flex-col gap-2 pt-1">
                 <a

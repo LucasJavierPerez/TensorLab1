@@ -38,7 +38,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Estudio independiente de Ciencia de Datos, Analítica & BI, Ingeniería de Datos, Machine Learning, Computer Vision y Asistentes AI para empresas y PyMEs. Río Cuarto, Córdoba · Remoto LATAM.",
+          "Estudio independiente de Ciencia de Datos e IA aplicada: Analítica & BI, Ingeniería de Datos, Analista Nocturno y Chat Privado con IA sobre tu base SQL/ERP, Machine Learning y Computer Vision para empresas y PyMEs. Río Cuarto, Córdoba · Remoto LATAM.",
       },
       { name: "author", content: "Lucas Pérez · TensorLabs" },
       { property: "og:title", content: "TensorLabs — Ciencia de Datos e IA Aplicada" },

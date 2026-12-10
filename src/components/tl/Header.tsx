@@ -5,7 +5,14 @@ import { useTheme } from "../theme-provider";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 
 type NavItem = {
-  to: "/" | "/servicios" | "/demo-tambo" | "/demo-agro" | "/laboratorio" | "/contacto";
+  to:
+    | "/"
+    | "/servicios"
+    | "/analista-nocturno"
+    | "/demo-tambo"
+    | "/demo-agro"
+    | "/laboratorio"
+    | "/contacto";
   label: string;
   exact?: boolean;
   highlight?: boolean;
@@ -14,6 +21,7 @@ type NavItem = {
 const navLinks: NavItem[] = [
   { to: "/", label: "Inicio", exact: true },
   { to: "/servicios", label: "Servicios" },
+  { to: "/analista-nocturno", label: "Analista Nocturno", highlight: true },
   { to: "/demo-tambo", label: "Demo Tambo", highlight: true },
   { to: "/demo-agro", label: "Demo Agro", highlight: true },
   { to: "/laboratorio", label: "Laboratorio" },
@@ -27,7 +35,7 @@ export function Header() {
     <header className="sticky top-0 z-50">
       <div className="glass-strong border-b border-border/70">
         <div className="mx-auto flex h-15 max-w-[1400px] items-center justify-between px-4 md:px-6">
-          <div className="flex items-center gap-4 lg:gap-7">
+          <div className="flex items-center gap-4 lg:gap-5 xl:gap-7">
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
@@ -38,7 +46,10 @@ export function Header() {
                     <Menu className="h-4 w-4" />
                   </button>
                 </SheetTrigger>
-                <SheetContent side="left" className="p-0 w-[290px] bg-background border-r-border/70">
+                <SheetContent
+                  side="left"
+                  className="p-0 w-[290px] bg-background border-r-border/70"
+                >
                   <div className="flex flex-col h-full">
                     <div className="h-15 border-b border-border/70 flex items-center px-6">
                       <Logo />
@@ -50,7 +61,9 @@ export function Header() {
                             to={link.to}
                             activeOptions={link.exact ? { exact: true } : undefined}
                             className="flex items-center justify-between h-10 px-3 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/40 transition text-sm font-medium"
-                            activeProps={{ className: "text-foreground bg-accent/60 font-semibold" }}
+                            activeProps={{
+                              className: "text-foreground bg-accent/60 font-semibold",
+                            }}
                           >
                             <span>{link.label}</span>
                             {link.highlight && (
@@ -81,20 +94,21 @@ export function Header() {
               <Logo />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1 text-sm">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm whitespace-nowrap">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
                   activeOptions={link.exact ? { exact: true } : undefined}
                   className={[
-                    "px-3 py-1.5 rounded-md transition font-medium",
+                    "px-2 xl:px-3 py-1.5 rounded-md transition font-medium",
                     link.highlight
                       ? "text-primary dark:text-glow hover:bg-accent/50"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                   ].join(" ")}
                   activeProps={{
-                    className: "px-3 py-1.5 rounded-md text-foreground bg-accent/70 font-semibold",
+                    className:
+                      "px-2 xl:px-3 py-1.5 rounded-md text-foreground bg-accent/70 font-semibold",
                   }}
                 >
                   {link.label}

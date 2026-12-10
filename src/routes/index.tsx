@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  ArrowRight,
   ArrowUpRight,
   BarChart3,
   Bot,
@@ -7,6 +8,14 @@ import {
   CheckCircle2,
   Database,
   Droplets,
+  Lock,
+  ShieldCheck,
+  Moon,
+  Server,
+  Cpu,
+  FileCheck2,
+  AlertTriangle,
+  Wrench,
   FlaskConical,
   GraduationCap,
   LineChart,
@@ -38,10 +47,12 @@ const TECH_STACK = [
   "POWER BI & LOOKER",
   "JUPYTER",
   "LLMs & RAG",
+  "LOCAL LLMs",
+  "EVALS & TESTING",
   "CLOUD & EDGE",
 ];
 
-const SERVICES = [
+const CORE_SERVICES = [
   {
     id: "analitica",
     code: "01",
@@ -49,36 +60,41 @@ const SERVICES = [
     icon: BarChart3,
     title: "Analítica de Datos & BI",
     description:
-      "Ordenamos planillas, ERP y bases dispersas en tableros ejecutivos claros con los KPIs que realmente mueven tu negocio.",
+      "Ordenamos planillas, ERP y bases dispersas en KPIs únicos y tableros ejecutivos claros, con los números que realmente mueven tu negocio.",
     deliverable: "Dashboards interactivos + modelo de métricas",
   },
   {
-    id: "ingenieria",
+    id: "asistentes-ai",
     code: "02",
+    badge: "En producción · Destacado",
+    icon: Moon,
+    title: "Analista Nocturno & Chat Privado con IA",
+    description:
+      "Asistente Text-to-SQL de día y auditoría nocturna automatizada: calcula las cifras en código, verifica cada número y deja a primera hora un informe listo para decidir. Aplicable a cualquier base operativa o ERP, sobre infraestructura privada sin APIs públicas.",
+    deliverable: "Asistente privado + Turno Noche + suite de evaluación",
+    featured: true,
+  },
+  {
+    id: "ingenieria",
+    code: "03",
+    badge: "Base confiable",
     icon: Database,
     title: "Ingeniería de Datos & Automatización",
     description:
-      "Construimos pipelines ETL/ELT que conectan tus fuentes y eliminan horas de reportes manuales repetitivos cada semana.",
+      "Pipelines ETL/ELT, calidad de datos, consolidación de ERP y Excel, y alertas automáticas que eliminan horas de reportes manuales cada semana.",
     deliverable: "Pipelines automatizados + base consolidada",
   },
+];
+
+const COMPLEMENTARY_SERVICES = [
   {
     id: "predictivo",
-    code: "03",
+    code: "04",
     icon: LineChart,
     title: "Modelado Predictivo & Optimización",
     description:
       "Pronósticos de ventas, demanda, stock o producción; detección de anomalías, segmentación y optimización de costos.",
     deliverable: "Modelos validados + reportes o API productiva",
-  },
-  {
-    id: "asistentes-ai",
-    code: "04",
-    badge: "Demo en vivo",
-    icon: Bot,
-    title: "Asistentes AI & RAG sobre Datos Propios",
-    description:
-      "Copilotos internos que consultan tus reportes, manuales, contratos o bases de datos en lenguaje natural, con control de acceso.",
-    deliverable: "Asistente conversacional conectado a tu contexto",
   },
   {
     id: "vision",
@@ -87,7 +103,7 @@ const SERVICES = [
     icon: Camera,
     title: "Computer Vision & Sensores",
     description:
-      "Detección, conteo e inspección automática con cámaras, drones o streams de video, tanto en la nube como en dispositivos locales.",
+      "Detección, conteo e inspección automática con cámaras, drones o streams de video, en la nube o en dispositivos locales.",
     deliverable: "Modelo visual entrenado + inferencia en tiempo real",
   },
   {
@@ -96,39 +112,70 @@ const SERVICES = [
     icon: GraduationCap,
     title: "Capacitación & Mentoría Aplicada",
     description:
-      "Talleres prácticos y acompañamiento técnico en datos, BI, Python e IA aplicada adaptados a los casos reales de tu equipo.",
+      "Talleres prácticos y acompañamiento técnico en datos, BI, Python e IA aplicada, adaptados a los casos reales de tu equipo.",
     deliverable: "Workshops a medida + materiales reproducibles",
+  },
+];
+
+const CASE_PIPELINE = [
+  { icon: Database, title: "Base operativa", detail: "Solo lectura" },
+  { icon: Code2, title: "Tablas limpias & Python", detail: "Cálculo" },
+  { icon: Cpu, title: "LLM local", detail: "Redacción + revisión" },
+  { icon: ShieldCheck, title: "Verificador determinista", detail: "De cifras" },
+  { icon: FileCheck2, title: "Informe 7 AM + Chat interno", detail: "Listo para decidir" },
+];
+
+const CASE_BLOCKS = [
+  {
+    icon: AlertTriangle,
+    label: "El problema",
+    text: "Base operativa compleja, con criterios implícitos y meses de carga incompleta. Reportes manuales lentos y una restricción legal y comercial: los datos sensibles no pueden subirse a nubes públicas.",
+  },
+  {
+    icon: Wrench,
+    label: "Qué construimos",
+    text: "Una capa de datos limpios, un asistente conversacional Text-to-SQL y un Turno Noche automatizado que cada madrugada compara la jornada contra las últimas 6–8 semanas, detecta desvíos, ausentismo y huecos de carga, y proyecta el cierre mensual con bandas de error (backtesting).",
+  },
+  {
+    icon: ShieldCheck,
+    label: "Garantías anti-alucinación",
+    text: "El código calcula el 100 % de las cifras y ningún dato nominado ni nombre personal llega al modelo. Un segundo modelo audita contradicciones y un verificador determinista valida cada número. Cada cambio pasa una compuerta con 64 preguntas reales y más de 500 tests automatizados.",
+  },
+  {
+    icon: Server,
+    label: "Despliegue y resultado",
+    text: "Corre en infraestructura privada dedicada (acceso VPN cifrado + firewall), con consultas en segundos, informe diario listo a primera hora y costo variable de tokens = USD 0.",
   },
 ];
 
 const PROCESS_STEPS = [
   {
     step: "01",
-    title: "Diagnóstico inicial",
-    time: "Sin cargo · 30 min",
+    title: "Auditoría de Datos & Hoja de Ruta",
+    time: "Charla de 30 min sin cargo · luego 1 a 2 semanas",
     description:
-      "Revisamos qué datos tenés hoy, dónde están los cuellos de botella y qué iniciativas tienen mayor retorno real.",
+      "Arrancamos con un diagnóstico inicial sin cargo. Si hay match, una auditoría de alcance cerrado: mapa de fuentes, errores detectados, criterios de negocio y roadmap priorizado por ROI.",
   },
   {
     step: "02",
-    title: "Piloto / PoC",
+    title: "Piloto productivo",
     time: "2 a 4 semanas",
     description:
-      "Construimos un primer tablero, automatización o modelo sobre tus datos reales para validar impacto antes de escalar.",
+      "Construimos un primer tablero, automatización o Analista Nocturno sobre tus datos reales, con métricas claras para validar impacto antes de escalar.",
   },
   {
     step: "03",
-    title: "Implementación",
+    title: "Producción & Evaluación",
     time: "A medida",
     description:
-      "Llevamos la solución a producción integrada con tus herramientas actuales, con métricas claras de seguimiento.",
+      "Llevamos la solución a producción integrada con tus herramientas, con compuerta de calidad, tests anti-regresión y métricas de seguimiento.",
   },
   {
     step: "04",
-    title: "Transferencia & Evolución",
-    time: "Sin lock-in",
+    title: "Data Lead Fraccional",
+    time: "Abono mensual · Sin lock-in",
     description:
-      "Entregamos código, documentación y capacitación. Si necesitás soporte continuo, seguimos como tu área externa de datos.",
+      "Entregamos código, documentación y capacitación. Si querés continuidad, seguimos como tu área externa de datos: mantenimiento, métricas nuevas y acompañamiento a dirección.",
   },
 ];
 
@@ -162,6 +209,7 @@ function Index() {
       <Hero />
       <InteractiveDemosBanner />
       <ServicesSection />
+      <CaseStudySection />
       <ProcessSection />
       <LabShowcase />
       <AboutFounder />
@@ -215,7 +263,9 @@ function Hero() {
           </div>
           <div className="col-span-12 lg:col-span-4 lg:pl-6 lg:border-l border-border/70">
             <p className="text-[15px] text-muted-foreground leading-relaxed">
-              Ayudamos a empresas y PyMEs a ordenar sus datos, automatizar reportes, construir modelos predictivos y desplegar asistentes de IA a medida — con trato directo y entregas rápidas.
+              Ayudamos a empresas y PyMEs a ordenar sus datos, automatizar reportes, construir
+              modelos predictivos y desplegar asistentes de IA a medida — con trato directo y
+              entregas rápidas.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               <Link
@@ -225,16 +275,23 @@ function Hero() {
                 Evaluar mi proyecto <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/demo-tambo"
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md border border-primary/40 glass text-sm font-medium text-primary dark:text-glow hover:bg-accent/50 transition"
+                to="/analista-nocturno"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md border-2 border-glow/70 bg-glow/10 text-sm font-semibold text-primary dark:text-glow hover:bg-glow/20 transition clinical-glow"
               >
-                Probar Demo Tambo
+                <Moon className="h-4 w-4" />
+                Probar Analista Nocturno
+              </Link>
+              <Link
+                to="/demo-tambo"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md border border-border glass text-sm font-medium hover:bg-accent/50 transition"
+              >
+                Demo Tambo
               </Link>
               <Link
                 to="/demo-agro"
                 className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md border border-border glass text-sm font-medium hover:bg-accent/50 transition"
               >
-                Probar Demo Agro
+                Demo Agro
               </Link>
             </div>
           </div>
@@ -258,12 +315,15 @@ function Hero() {
               <span>DEMO REAL · COMPUTER VISION</span>
             </div>
             <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
-              <div className="label-tag mb-1 text-primary dark:text-glow">Inferencia óptica en tiempo real</div>
+              <div className="label-tag mb-1 text-primary dark:text-glow">
+                Inferencia óptica en tiempo real
+              </div>
               <div className="font-display text-xl md:text-2xl font-semibold leading-tight">
                 Detección y conteo automático sobre video
               </div>
               <p className="mt-1.5 text-xs text-muted-foreground font-mono-data">
-                YOLO · ejecutable en nube o borde local · adaptable a agro, planta industrial o logística
+                YOLO · ejecutable en nube o borde local · adaptable a agro, planta industrial o
+                logística
               </p>
             </div>
           </div>
@@ -272,9 +332,13 @@ function Hero() {
           <div className="col-span-12 lg:col-span-6 flex flex-col gap-3">
             <div className="glass-strong rounded-xl p-5 flex-1">
               <div className="label-tag mb-1">Sin proyectos faraónicos</div>
-              <div className="font-display text-lg font-semibold mb-1.5">Partimos de los datos que ya tenés hoy</div>
+              <div className="font-display text-lg font-semibold mb-1.5">
+                Partimos de los datos que ya tenés hoy
+              </div>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                No necesitás una infraestructura gigante para empezar. Trabajamos sobre tus planillas Excel, ERP, bases SQL, sensores o documentos para entregar resultados útiles desde las primeras semanas.
+                No necesitás una infraestructura gigante para empezar. Trabajamos sobre tus
+                planillas Excel, ERP, bases SQL, sensores o documentos para entregar resultados
+                útiles desde las primeras semanas.
               </p>
               <div className="flex gap-2 flex-wrap">
                 {["Excel / CSV", "ERP & CRM", "SQL / APIs", "Sensores & Video"].map((t) => (
@@ -294,19 +358,24 @@ function Hero() {
                 Especialistas en datos, transversales al negocio
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                Metodología validada en agroindustria y aplicable a cualquier operación que necesite medir mejor, anticipar escenarios o automatizar análisis.
+                Metodología validada en agroindustria y aplicable a cualquier operación que necesite
+                medir mejor, anticipar escenarios o automatizar análisis.
               </p>
               <div className="flex gap-2 flex-wrap">
-                {["Agroindustria", "Comercio & Ventas", "Industria & Logística", "Finanzas", "Salud & Servicios"].map(
-                  (s) => (
-                    <span
-                      key={s}
-                      className="px-2.5 py-1 rounded-md text-xs font-mono-data glass border border-border/70 text-foreground"
-                    >
-                      {s}
-                    </span>
-                  )
-                )}
+                {[
+                  "Agroindustria",
+                  "Comercio & Ventas",
+                  "Industria & Logística",
+                  "Finanzas",
+                  "Salud & Servicios",
+                ].map((s) => (
+                  <span
+                    key={s}
+                    className="px-2.5 py-1 rounded-md text-xs font-mono-data glass border border-border/70 text-foreground"
+                  >
+                    {s}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -317,7 +386,8 @@ function Hero() {
                   ¿No sabés por dónde arrancar con tus datos?
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  En una reunión de 30 minutos evaluamos tu caso y te proponemos un primer paso concreto.
+                  En una reunión de 30 minutos evaluamos tu caso y te proponemos un primer paso
+                  concreto.
                 </p>
               </div>
               <Link
@@ -361,9 +431,50 @@ function InteractiveDemosBanner() {
             </h2>
           </div>
           <p className="text-sm text-muted-foreground max-w-md">
-            Ejemplos interactivos diseñados para mostrar cómo transformamos planillas operativas en alertas, márgenes y decisiones claras.
+            Ejemplos interactivos diseñados para mostrar cómo transformamos planillas operativas en
+            alertas, márgenes y decisiones claras.
           </p>
         </div>
+
+        <Link
+          to="/analista-nocturno"
+          className="group glass-strong rounded-2xl p-6 md:p-8 mb-5 border-2 border-glow/50 hover:border-glow transition clinical-glow grid grid-cols-12 gap-6 items-center"
+        >
+          <div className="col-span-12 lg:col-span-8 space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 text-xs font-mono-data font-medium text-primary dark:text-glow">
+                <Moon className="h-4 w-4" /> SERVICIO ESTRELLA · MULTI-INDUSTRIA
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono-data bg-glow/15 text-primary dark:text-glow border border-glow/30">
+                Interactivo
+              </span>
+            </div>
+            <h3 className="font-display text-2xl md:text-3xl font-bold group-hover:text-primary dark:group-hover:text-glow transition">
+              Analista Nocturno & Chat Privado con IA
+            </h3>
+            <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed max-w-2xl">
+              Elegí tu industria (salud, distribuidora, planta o agro) y recorré el informe de las 7
+              AM, el chat Text-to-SQL y la corrida nocturna auditada, sobre una base SQL o ERP
+              conectada en solo lectura.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {["Informe 7 AM", "Chat Text-to-SQL", "Verificador de cifras"].map((b) => (
+                <span
+                  key={b}
+                  className="px-2.5 py-1 rounded-md glass text-[11px] font-mono-data text-foreground"
+                >
+                  {b}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="col-span-12 lg:col-span-4 flex lg:justify-end">
+            <span className="inline-flex items-center gap-1.5 h-11 px-5 rounded-md bg-foreground text-background text-sm font-medium group-hover:opacity-90 transition">
+              Abrir Demo Analista Nocturno{" "}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
+        </Link>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Link
@@ -383,7 +494,9 @@ function InteractiveDemosBanner() {
                 Tablero de Gestión Lechera & Alertas
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Simulador económico de margen libre de alimentación (IOFC), curva de lactancia Wood por categoría, eficiencia de ración por lote y detección temprana de vacas fuera de curva.
+                Simulador económico de margen libre de alimentación (IOFC), curva de lactancia Wood
+                por categoría, eficiencia de ración por lote y detección temprana de vacas fuera de
+                curva.
               </p>
             </div>
             <div className="flex items-center justify-between pt-3 border-t border-border/60 text-sm font-medium text-primary dark:text-glow">
@@ -409,7 +522,9 @@ function InteractiveDemosBanner() {
                 Márgenes por Lote, Fertilización & NDVI
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Simulador de margen bruto y matriz de sensibilidad (Soja, Maíz, Trigo/Soja 2ª y Maní), optimización de dosis de nitrógeno por ambiente (Mitscherlich) y alertas satelitales/MIP.
+                Simulador de margen bruto y matriz de sensibilidad (Soja, Maíz, Trigo/Soja 2ª y
+                Maní), optimización de dosis de nitrógeno por ambiente (Mitscherlich) y alertas
+                satelitales/MIP.
               </p>
             </div>
             <div className="flex items-center justify-between pt-3 border-t border-border/60 text-sm font-medium text-primary dark:text-glow">
@@ -434,7 +549,8 @@ function ServicesSection() {
               Servicios de Ciencia de Datos de punta a punta
             </h2>
             <p className="mt-3 text-[15px] text-muted-foreground leading-relaxed">
-              Desde ordenar tus reportes y tableros hasta desplegar modelos de Machine Learning y copilotos de IA sobre tu información interna.
+              Desde ordenar tus reportes y tableros hasta desplegar modelos de Machine Learning y
+              copilotos de IA sobre tu información interna.
             </p>
           </div>
           <Link
@@ -445,41 +561,200 @@ function ServicesSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {SERVICES.map((srv) => (
-            <Link
+        {/* Oferta principal */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {CORE_SERVICES.map((srv) => (
+            <div
               key={srv.id}
-              to="/servicios"
-              hash={srv.id}
-              className="group glass rounded-xl p-6 flex flex-col justify-between hover:border-glow/50 transition"
+              className={[
+                "group relative rounded-xl p-7 flex flex-col justify-between transition",
+                "featured" in srv && srv.featured
+                  ? "glass-strong border border-glow/50 hover:border-glow"
+                  : "glass hover:border-glow/50",
+              ].join(" ")}
             >
-              <div>
+              <Link
+                to="/servicios"
+                hash={srv.id}
+                aria-label={srv.title}
+                className="absolute inset-0 z-0 rounded-xl"
+              />
+              <div className="relative z-10 pointer-events-none">
                 <div className="flex items-center justify-between mb-5">
-                  <div className="h-10 w-10 rounded-lg bg-accent/70 border border-border/70 grid place-items-center">
-                    <srv.icon className="h-4 w-4 text-primary dark:text-glow" />
+                  <div className="h-11 w-11 rounded-lg bg-accent/70 border border-border/70 grid place-items-center">
+                    <srv.icon className="h-5 w-5 text-primary dark:text-glow" />
                   </div>
-                  <div className="flex items-center gap-2">
-                    {srv.badge && (
-                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono-data bg-glow/15 text-primary dark:text-glow border border-glow/30">
-                        {srv.badge}
-                      </span>
-                    )}
-                    <span className="data-tick">{srv.code}</span>
-                  </div>
+                  <span className="data-tick">{srv.code}</span>
                 </div>
-                <h3 className="font-display text-xl font-semibold mb-2 group-hover:text-primary dark:group-hover:text-glow transition flex items-center justify-between gap-2">
+                <span className="inline-block mb-3 px-2.5 py-0.5 rounded-full text-[11px] font-mono-data bg-glow/15 text-primary dark:text-glow border border-glow/30">
+                  {srv.badge}
+                </span>
+                <h3 className="font-display text-2xl font-semibold mb-2 group-hover:text-primary dark:group-hover:text-glow transition flex items-start justify-between gap-2">
                   <span>{srv.title}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 opacity-40 group-hover:opacity-100 transition" />
+                  <ArrowUpRight className="h-4 w-4 mt-2 shrink-0 opacity-40 group-hover:opacity-100 transition" />
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{srv.description}</p>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-border/60 flex items-center gap-2 text-xs font-mono-data text-muted-foreground">
+              <div className="relative z-10 pointer-events-none mt-5 pt-4 border-t border-border/60 flex items-center gap-2 text-xs font-mono-data text-muted-foreground">
                 <CheckCircle2 className="h-3.5 w-3.5 text-primary dark:text-glow shrink-0" />
                 <span>{srv.deliverable}</span>
               </div>
-            </Link>
+              {srv.id === "asistentes-ai" && (
+                <Link
+                  to="/analista-nocturno"
+                  className="relative z-10 mt-4 inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-md border border-primary/50 bg-glow/15 text-xs font-medium text-primary dark:text-glow hover:bg-glow/25 transition"
+                >
+                  Probar demo interactiva <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
           ))}
+        </div>
+
+        {/* Capacidades complementarias */}
+        <div className="mt-10">
+          <div className="label-tag mb-4">— Capacidades especializadas a medida</div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {COMPLEMENTARY_SERVICES.map((srv) => (
+              <Link
+                key={srv.id}
+                to="/servicios"
+                hash={srv.id}
+                className="group glass rounded-xl p-5 flex flex-col justify-between hover:border-glow/50 transition"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="h-8 w-8 rounded-md bg-accent/70 border border-border/70 grid place-items-center">
+                      <srv.icon className="h-3.5 w-3.5 text-primary dark:text-glow" />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {"badge" in srv && srv.badge && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono-data bg-glow/15 text-primary dark:text-glow border border-glow/30">
+                          {srv.badge}
+                        </span>
+                      )}
+                      <span className="data-tick">{srv.code}</span>
+                    </div>
+                  </div>
+                  <h3 className="font-display text-base font-semibold mb-1.5 group-hover:text-primary dark:group-hover:text-glow transition flex items-center justify-between gap-2">
+                    <span>{srv.title}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-40 group-hover:opacity-100 transition" />
+                  </h3>
+                  <p className="text-[13px] text-muted-foreground leading-relaxed">
+                    {srv.description}
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-border/60 flex items-center gap-2 text-[11px] font-mono-data text-muted-foreground">
+                  <CheckCircle2 className="h-3 w-3 text-primary dark:text-glow shrink-0" />
+                  <span>{srv.deliverable}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudySection() {
+  return (
+    <section id="caso-real" className="scroll-mt-20 border-t border-border/70 py-20 bg-card/25">
+      <div className="mx-auto max-w-[1400px] px-6">
+        <div className="max-w-3xl mb-10">
+          <div className="label-tag mb-3">— Caso real en producción · Anonimizado</div>
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight leading-[1.08]">
+            Analista Nocturno y Chat Privado sobre base operativa real
+          </h2>
+          <p className="mt-4 text-[15px] text-muted-foreground leading-relaxed">
+            Validamos esta arquitectura en un{" "}
+            <strong className="text-foreground">centro de salud y rehabilitación</strong> (2 áreas
+            operativas, agenda de profesionales, asistencias y facturación a obras sociales), uno de
+            los entornos más exigentes en privacidad. Si aguanta ahí, es{" "}
+            <strong className="text-foreground">
+              replicable en cualquier empresa con base SQL o ERP
+            </strong>
+            : distribuidoras, industrias, agro, comercio o servicios.
+          </p>
+        </div>
+
+        <div className="glass-strong rounded-2xl p-6 md:p-8">
+          {/* Pipeline de 5 pasos */}
+          <div className="flex flex-col md:flex-row md:items-stretch gap-2 md:gap-1">
+            {CASE_PIPELINE.map((st, i) => (
+              <div
+                key={st.title}
+                className="flex flex-col md:flex-row md:items-stretch flex-1 gap-2 md:gap-1"
+              >
+                <div className="glass rounded-lg p-3.5 flex-1 flex md:flex-col items-center md:items-start gap-3 md:gap-2">
+                  <div className="flex items-center gap-2">
+                    <st.icon className="h-4 w-4 text-primary dark:text-glow shrink-0" />
+                    <span className="data-tick">{i + 1}</span>
+                  </div>
+                  <div>
+                    <div className="font-mono-data text-xs font-medium text-foreground leading-snug">
+                      {st.title}
+                    </div>
+                    <div className="font-mono-data text-[11px] text-muted-foreground mt-0.5">
+                      {st.detail}
+                    </div>
+                  </div>
+                </div>
+                {i < CASE_PIPELINE.length - 1 && (
+                  <div className="grid place-items-center text-primary dark:text-glow shrink-0">
+                    <ArrowRight className="h-4 w-4 rotate-90 md:rotate-0" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* 4 bloques */}
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {CASE_BLOCKS.map((b) => (
+              <div key={b.label} className="glass rounded-xl p-5">
+                <div className="flex items-center gap-2 mb-2">
+                  <b.icon className="h-4 w-4 text-primary dark:text-glow" />
+                  <span className="label-tag text-primary dark:text-glow">{b.label}</span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{b.text}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <div className="mt-6 pt-5 border-t border-border/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-start gap-2.5">
+              <Lock className="h-4 w-4 text-primary dark:text-glow shrink-0 mt-1" />
+              <div className="font-display text-lg font-semibold">
+                ¿Querés adaptar esta arquitectura a tu base de datos o ERP?
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/contacto"
+                hash="consulta"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-foreground text-background text-sm font-medium hover:opacity-90 transition"
+              >
+                Consultar por mi caso <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/analista-nocturno"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md border border-primary/50 bg-glow/15 text-sm font-medium text-primary dark:text-glow hover:bg-glow/25 transition"
+              >
+                <Moon className="h-4 w-4" />
+                Probar demo interactiva <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/servicios"
+                hash="asistentes-ai"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary dark:text-glow hover:underline"
+              >
+                Ver qué incluye el servicio <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -528,16 +803,23 @@ function LabShowcase() {
           <div className="col-span-12 lg:col-span-5">
             <div className="inline-flex items-center gap-2 text-primary dark:text-glow mb-3">
               <FlaskConical className="h-4 w-4" />
-              <span className="label-tag text-primary dark:text-glow">Evidencia técnica en vivo</span>
+              <span className="label-tag text-primary dark:text-glow">
+                Evidencia técnica en vivo
+              </span>
             </div>
             <h2 className="font-display text-2xl md:text-4xl font-bold tracking-tight leading-tight mb-4">
               Explorá notebooks reales y probá nuestro asistente AI
             </h2>
             <p className="text-[15px] text-muted-foreground leading-relaxed mb-3">
-              En lugar de prometer con números genéricos, abrimos nuestro <strong>Laboratorio</strong> con notebooks ejecutados en Python (estadística, geoestadística, forecasting y optimización) acompañados por <strong>Lab AI</strong>, un asistente conectado al contexto técnico de cada análisis.
+              En lugar de prometer con números genéricos, abrimos nuestro{" "}
+              <strong>Laboratorio</strong> con notebooks ejecutados en Python (estadística,
+              geoestadística, forecasting y optimización) acompañados por <strong>Lab AI</strong>,
+              un asistente conectado al contexto técnico de cada análisis.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-              Los ejemplos publicados muestran nuestra vertical más desarrollada (agroindustria), pero aplicamos exactamente los mismos métodos a ventas, stock, logística, industria y finanzas.
+              Los ejemplos publicados muestran nuestra vertical más desarrollada (agroindustria),
+              pero aplicamos exactamente los mismos métodos a ventas, stock, logística, industria y
+              finanzas.
             </p>
             <Link
               to="/laboratorio"
@@ -569,7 +851,9 @@ function LabShowcase() {
             <div className="sm:col-span-2 rounded-xl p-4 border border-glow/30 bg-glow/5 flex items-center gap-3">
               <Sparkles className="h-4 w-4 text-primary dark:text-glow shrink-0" />
               <div className="text-sm text-muted-foreground leading-relaxed">
-                <strong className="text-foreground">Incluido en el Laboratorio:</strong> chat técnico con IA para consultar fórmulas, modelos e interpretación de gráficos en tiempo real.
+                <strong className="text-foreground">Incluido en el Laboratorio:</strong> chat
+                técnico con IA para consultar fórmulas, modelos e interpretación de gráficos en
+                tiempo real.
               </div>
             </div>
           </div>
@@ -608,10 +892,13 @@ function AboutFounder() {
           </h2>
           <p className="text-[15px] text-muted-foreground leading-relaxed mb-4">
             TensorLabs es un estudio de Ciencia de Datos liderado por{" "}
-            <strong className="text-foreground">Lucas Pérez</strong>. Combina rigor estadístico, ingeniería de software y criterio de negocio para que los proyectos de datos pasen de la teoría a herramientas que tu equipo realmente usa.
+            <strong className="text-foreground">Lucas Pérez</strong>. Combina rigor estadístico,
+            ingeniería de software y criterio de negocio para que los proyectos de datos pasen de la
+            teoría a herramientas que tu equipo realmente usa.
           </p>
           <p className="text-[15px] text-muted-foreground leading-relaxed">
-            Ya sea ordenando tus primeros tableros de gestión o desarrollando un modelo predictivo a medida, cada proyecto se construye con alcance claro y resultados verificables.
+            Ya sea ordenando tus primeros tableros de gestión o desarrollando un modelo predictivo a
+            medida, cada proyecto se construye con alcance claro y resultados verificables.
           </p>
         </div>
 
@@ -639,7 +926,8 @@ function CTA() {
           <span className="text-glow-green italic font-bold">resultados concretos</span>?
         </h2>
         <p className="mt-5 text-[15px] md:text-base text-muted-foreground max-w-xl mx-auto leading-relaxed">
-          Contame brevemente tu contexto y agendamos una charla inicial sin cargo para evaluar qué solución tiene mayor impacto.
+          Contame brevemente tu contexto y agendamos una charla inicial sin cargo para evaluar qué
+          solución tiene mayor impacto.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link

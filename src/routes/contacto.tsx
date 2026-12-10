@@ -101,7 +101,7 @@ function Contacto() {
       setSent(true);
     } catch {
       setError(
-        "No se pudo enviar el formulario en este momento. Podés escribirme directo por WhatsApp y te respondo a la brevedad."
+        "No se pudo enviar el formulario en este momento. Podés escribirme directo por WhatsApp y te respondo a la brevedad.",
       );
     } finally {
       setLoading(false);
@@ -124,7 +124,9 @@ function Contacto() {
             </div>
             <div className="col-span-12 lg:col-span-5 lg:pl-6 lg:border-l border-border/60">
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Ya sea ordenar planillas y armar tableros, automatizar reportes, entrenar un modelo predictivo o montar un asistente de IA interno, podemos evaluar juntos la mejor forma de arrancar.
+                Ya sea ordenar planillas y armar tableros, automatizar reportes, entrenar un modelo
+                predictivo o montar un asistente de IA interno, podemos evaluar juntos la mejor
+                forma de arrancar.
               </p>
             </div>
           </div>
@@ -147,7 +149,9 @@ function Contacto() {
                       {c.value}
                       <ArrowUpRight className="h-4 w-4 opacity-50 group-hover:opacity-100 transition" />
                     </div>
-                    <div className="font-mono-data text-[11px] text-muted-foreground mt-2">{c.note}</div>
+                    <div className="font-mono-data text-[11px] text-muted-foreground mt-2">
+                      {c.note}
+                    </div>
                   </a>
                 ) : (
                   <div className="glass-strong rounded-xl p-5 h-full">
@@ -156,7 +160,9 @@ function Contacto() {
                       <span className="data-tick">{c.label.toUpperCase()}</span>
                     </div>
                     <div className="font-display text-xl">{c.value}</div>
-                    <div className="font-mono-data text-[11px] text-muted-foreground mt-2">{c.note}</div>
+                    <div className="font-mono-data text-[11px] text-muted-foreground mt-2">
+                      {c.note}
+                    </div>
                   </div>
                 )}
               </div>
@@ -191,10 +197,21 @@ function Contacto() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field label="Nombre" name="name" placeholder="Tu nombre" required />
-                    <Field label="Empresa / Organización" name="company" placeholder="Nombre de tu empresa" required />
+                    <Field
+                      label="Empresa / Organización"
+                      name="company"
+                      placeholder="Nombre de tu empresa"
+                      required
+                    />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <Field label="Correo electrónico" name="email" type="email" placeholder="nombre@empresa.com" required />
+                    <Field
+                      label="Correo electrónico"
+                      name="email"
+                      type="email"
+                      placeholder="nombre@empresa.com"
+                      required
+                    />
                     <SelectField
                       label="Sector"
                       name="sector"
@@ -214,11 +231,13 @@ function Contacto() {
                     label="Servicio de interés"
                     name="kind"
                     options={[
-                      "Diagnóstico inicial (todavía no estoy seguro)",
+                      "Charla / Diagnóstico inicial (todavía no estoy seguro)",
+                      "Auditoría de Datos & Preparación para IA (1-2 semanas)",
+                      "Analista Nocturno & Chat Privado con IA",
                       "Analítica de Datos & BI (Dashboards)",
                       "Ingeniería de Datos & Automatización",
+                      "Data Lead Fraccional (Abono mensual)",
                       "Modelado Predictivo & Optimización",
-                      "Asistente AI / RAG sobre datos propios",
                       "Computer Vision & Sensores",
                       "Capacitación / Mentoría",
                     ]}
@@ -279,7 +298,9 @@ function Contacto() {
                     </span>
                     <div>
                       <div className="font-display text-base font-medium">{s.title}</div>
-                      <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{s.desc}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
+                        {s.desc}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -293,7 +314,9 @@ function Contacto() {
               </div>
               <div className="font-display text-lg">Lucas Pérez · Ciencia de Datos & IA</div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Estudio independiente basado en Río Cuarto, Córdoba. Trato directo de principio a fin: analizamos tu operación, definimos un alcance realista y construimos soluciones que queden funcionando en tu empresa.
+                Estudio independiente basado en Río Cuarto, Córdoba. Trato directo de principio a
+                fin: analizamos tu operación, definimos un alcance realista y construimos soluciones
+                que queden funcionando en tu empresa.
               </p>
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link

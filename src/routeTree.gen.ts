@@ -15,6 +15,7 @@ import { Route as IndustriaRouteImport } from './routes/industria'
 import { Route as DemoTamboRouteImport } from './routes/demo-tambo'
 import { Route as DemoAgroRouteImport } from './routes/demo-agro'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as AnalistaNocturnoRouteImport } from './routes/analista-nocturno'
 import { Route as IndexRouteImport } from './routes/index'
 
 const ServiciosRoute = ServiciosRouteImport.update({
@@ -47,6 +48,11 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalistaNocturnoRoute = AnalistaNocturnoRouteImport.update({
+  id: '/analista-nocturno',
+  path: '/analista-nocturno',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -55,6 +61,7 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analista-nocturno': typeof AnalistaNocturnoRoute
   '/contacto': typeof ContactoRoute
   '/demo-agro': typeof DemoAgroRoute
   '/demo-tambo': typeof DemoTamboRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analista-nocturno': typeof AnalistaNocturnoRoute
   '/contacto': typeof ContactoRoute
   '/demo-agro': typeof DemoAgroRoute
   '/demo-tambo': typeof DemoTamboRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analista-nocturno': typeof AnalistaNocturnoRoute
   '/contacto': typeof ContactoRoute
   '/demo-agro': typeof DemoAgroRoute
   '/demo-tambo': typeof DemoTamboRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/analista-nocturno'
     | '/contacto'
     | '/demo-agro'
     | '/demo-tambo'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/analista-nocturno'
     | '/contacto'
     | '/demo-agro'
     | '/demo-tambo'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/analista-nocturno'
     | '/contacto'
     | '/demo-agro'
     | '/demo-tambo'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalistaNocturnoRoute: typeof AnalistaNocturnoRoute
   ContactoRoute: typeof ContactoRoute
   DemoAgroRoute: typeof DemoAgroRoute
   DemoTamboRoute: typeof DemoTamboRoute
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analista-nocturno': {
+      id: '/analista-nocturno'
+      path: '/analista-nocturno'
+      fullPath: '/analista-nocturno'
+      preLoaderRoute: typeof AnalistaNocturnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalistaNocturnoRoute: AnalistaNocturnoRoute,
   ContactoRoute: ContactoRoute,
   DemoAgroRoute: DemoAgroRoute,
   DemoTamboRoute: DemoTamboRoute,
