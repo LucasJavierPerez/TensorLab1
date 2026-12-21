@@ -19,6 +19,7 @@ const exploreLinks: {
     | "/analista-nocturno"
     | "/demo-tambo"
     | "/demo-agro"
+    | "/datalake"
     | "/laboratorio"
     | "/contacto";
   hash?: string;
@@ -29,6 +30,7 @@ const exploreLinks: {
   { label: "Caso real en producción", to: "/", hash: "caso-real" },
   { label: "Demo Interactivo · Tambo", to: "/demo-tambo" },
   { label: "Demo Interactivo · Agro", to: "/demo-agro" },
+  { label: "Data Lake · Sandbox en vivo", to: "/datalake" },
   { label: "Laboratorio Python & AI", to: "/laboratorio" },
   { label: "Contacto", to: "/contacto" },
 ];

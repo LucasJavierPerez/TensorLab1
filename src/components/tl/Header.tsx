@@ -11,6 +11,7 @@ type NavItem = {
     | "/analista-nocturno"
     | "/demo-tambo"
     | "/demo-agro"
+    | "/datalake"
     | "/laboratorio"
     | "/contacto";
   label: string;
@@ -24,6 +25,7 @@ const navLinks: NavItem[] = [
   { to: "/analista-nocturno", label: "Analista Nocturno", highlight: true },
   { to: "/demo-tambo", label: "Demo Tambo", highlight: true },
   { to: "/demo-agro", label: "Demo Agro", highlight: true },
+  { to: "/datalake", label: "Data Lake", highlight: true },
   { to: "/laboratorio", label: "Laboratorio" },
   { to: "/contacto", label: "Contacto" },
 ];
@@ -94,21 +96,21 @@ export function Header() {
               <Logo />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm whitespace-nowrap">
+            <nav className="hidden lg:flex items-center gap-0 xl:gap-1 text-[13px] xl:text-sm whitespace-nowrap">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
                   to={link.to}
                   activeOptions={link.exact ? { exact: true } : undefined}
                   className={[
-                    "px-2 xl:px-3 py-1.5 rounded-md transition font-medium",
+                    "px-1.5 min-[1100px]:px-2 xl:px-3 py-1.5 rounded-md transition font-medium",
                     link.highlight
                       ? "text-primary dark:text-glow hover:bg-accent/50"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
                   ].join(" ")}
                   activeProps={{
                     className:
-                      "px-2 xl:px-3 py-1.5 rounded-md text-foreground bg-accent/70 font-semibold",
+                      "px-1.5 min-[1100px]:px-2 xl:px-3 py-1.5 rounded-md text-foreground bg-accent/70 font-semibold",
                   }}
                 >
                   {link.label}
@@ -127,7 +129,7 @@ export function Header() {
             </button>
             <Link
               to="/contacto"
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-foreground text-background text-[13px] font-medium hover:opacity-90 transition"
+              className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-md bg-foreground text-background text-[13px] font-medium hover:opacity-90 transition"
             >
               Evaluar proyecto <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>

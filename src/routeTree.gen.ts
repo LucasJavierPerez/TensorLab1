@@ -14,6 +14,7 @@ import { Route as LaboratorioRouteImport } from './routes/laboratorio'
 import { Route as IndustriaRouteImport } from './routes/industria'
 import { Route as DemoTamboRouteImport } from './routes/demo-tambo'
 import { Route as DemoAgroRouteImport } from './routes/demo-agro'
+import { Route as DatalakeRouteImport } from './routes/datalake'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as AnalistaNocturnoRouteImport } from './routes/analista-nocturno'
 import { Route as IndexRouteImport } from './routes/index'
@@ -43,6 +44,11 @@ const DemoAgroRoute = DemoAgroRouteImport.update({
   path: '/demo-agro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DatalakeRoute = DatalakeRouteImport.update({
+  id: '/datalake',
+  path: '/datalake',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactoRoute = ContactoRouteImport.update({
   id: '/contacto',
   path: '/contacto',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analista-nocturno': typeof AnalistaNocturnoRoute
   '/contacto': typeof ContactoRoute
+  '/datalake': typeof DatalakeRoute
   '/demo-agro': typeof DemoAgroRoute
   '/demo-tambo': typeof DemoTamboRoute
   '/industria': typeof IndustriaRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analista-nocturno': typeof AnalistaNocturnoRoute
   '/contacto': typeof ContactoRoute
+  '/datalake': typeof DatalakeRoute
   '/demo-agro': typeof DemoAgroRoute
   '/demo-tambo': typeof DemoTamboRoute
   '/industria': typeof IndustriaRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/analista-nocturno': typeof AnalistaNocturnoRoute
   '/contacto': typeof ContactoRoute
+  '/datalake': typeof DatalakeRoute
   '/demo-agro': typeof DemoAgroRoute
   '/demo-tambo': typeof DemoTamboRoute
   '/industria': typeof IndustriaRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/analista-nocturno'
     | '/contacto'
+    | '/datalake'
     | '/demo-agro'
     | '/demo-tambo'
     | '/industria'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/analista-nocturno'
     | '/contacto'
+    | '/datalake'
     | '/demo-agro'
     | '/demo-tambo'
     | '/industria'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/analista-nocturno'
     | '/contacto'
+    | '/datalake'
     | '/demo-agro'
     | '/demo-tambo'
     | '/industria'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnalistaNocturnoRoute: typeof AnalistaNocturnoRoute
   ContactoRoute: typeof ContactoRoute
+  DatalakeRoute: typeof DatalakeRoute
   DemoAgroRoute: typeof DemoAgroRoute
   DemoTamboRoute: typeof DemoTamboRoute
   IndustriaRoute: typeof IndustriaRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoAgroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/datalake': {
+      id: '/datalake'
+      path: '/datalake'
+      fullPath: '/datalake'
+      preLoaderRoute: typeof DatalakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contacto': {
       id: '/contacto'
       path: '/contacto'
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalistaNocturnoRoute: AnalistaNocturnoRoute,
   ContactoRoute: ContactoRoute,
+  DatalakeRoute: DatalakeRoute,
   DemoAgroRoute: DemoAgroRoute,
   DemoTamboRoute: DemoTamboRoute,
   IndustriaRoute: IndustriaRoute,
