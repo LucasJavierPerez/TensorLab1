@@ -4,12 +4,15 @@ import {
   BellRing,
   BrainCircuit,
   Cable,
+  Check,
   Database,
   Factory,
   MessageCircle,
   Sprout,
   Store,
   Truck,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
 import { SectionTitle } from "./shared";
 
@@ -19,27 +22,41 @@ const WHATSAPP_URL =
     "Hola Lucas, probé el Data Lake de TensorLabs y quiero charlar sobre armar uno para mi empresa.",
   );
 
+const IN_DEMO = [
+  "Carga manual de un Excel o CSV",
+  "Detección de errores y limpieza automática",
+  "Indicadores, gráficos y detección de anomalías",
+  "Consultas en español sobre la tabla limpia",
+];
+
+const CUSTOM = [
+  "Conexión con tus sistemas: ERP, Drive, SQL, GPS o sensores",
+  "Actualización programada, sin subir archivos a mano",
+  "Alertas por WhatsApp y tableros propios",
+  "Pronósticos y asistente con IA generativa",
+];
+
 const LAYERS = [
   {
     n: "CAPA 1",
     icon: Cable,
-    title: "Conectores automáticos",
-    text: "Dejamos de depender del Excel que alguien manda por mail. Leemos planillas, Google Drive, tu ERP, bases SQL, GPS de flota y sensores IoT, y todo entra solo, todos los días.",
+    title: "Conexión con tus fuentes",
+    text: "Para dejar de depender del Excel que alguien manda por mail. Desarrollamos la conexión con las fuentes que ya usás, empezando por la que más valor te da.",
     chips: ["Excel", "Drive", "ERP", "SQL", "GPS", "IoT"],
   },
   {
     n: "CAPA 2",
     icon: Database,
     title: "Data Lakehouse propio",
-    text: "Bronze guarda lo crudo, Silver lo limpia y tipa en Parquet, Gold deja tablas listas para decidir. Lo desplegamos donde te convenga y los datos son tuyos.",
+    text: "Bronze guarda lo crudo, Silver lo limpia y tipa en Parquet, Gold deja tablas listas para decidir. Lo instalamos donde te convenga y los datos son tuyos.",
     chips: ["Cloudflare R2", "Cloud", "On-Prem", "DuckDB", "Parquet"],
   },
   {
     n: "CAPA 3",
     icon: BrainCircuit,
-    title: "Ciencia de datos, alertas y Copiloto",
-    text: "Modelos de ML que detectan anomalías y proyectan, alertas por WhatsApp cuando algo se sale de rango y un Copiloto IA que responde en español sobre tus propios datos.",
-    chips: ["ML", "Alertas WhatsApp", "Copiloto IA", "Tableros"],
+    title: "Modelos, alertas y asistente",
+    text: "Según lo que necesites: detección de anomalías, pronósticos si hay historia suficiente, alertas por WhatsApp y un asistente con IA sobre tus propios datos.",
+    chips: ["ML", "Alertas WhatsApp", "Asistente IA", "Tableros"],
   },
 ];
 
@@ -50,20 +67,49 @@ const AUDIENCES = [
   { icon: Store, label: "PyMEs", text: "Ventas, stock y caja en un solo lugar" },
 ];
 
+function ScopeList({
+  title,
+  items,
+  icon: Icon,
+}: {
+  title: string;
+  items: string[];
+  icon: LucideIcon;
+}) {
+  return (
+    <div className="glass-strong rounded-xl p-6">
+      <h3 className="font-display text-xl font-semibold">{title}</h3>
+      <ul className="mt-3 space-y-2">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
+            <Icon className="h-4 w-4 shrink-0 mt-0.5 text-primary dark:text-glow" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function OfferSection() {
   return (
     <>
       <section className="py-12 md:py-16 border-b border-border/70">
         <div className="mx-auto max-w-[1400px] px-6">
           <SectionTitle
-            tag="— Módulo 2 · Cómo lo llevamos a producción"
-            title="El mismo motor, funcionando 24/7 para tu empresa"
+            tag="— Módulo 2 · De la demo a tu empresa"
+            title="Qué ves en la demo y qué desarrollamos a medida"
           >
-            Lo que viste es la demo. En un cliente real armamos el mismo flujo con tus fuentes, tu
-            infraestructura y tus indicadores.
+            La demo es un ejemplo chico del flujo completo. El resto se desarrolla para cada
+            empresa, según sus fuentes y sus indicadores.
           </SectionTitle>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <ScopeList title="En esta demo" items={IN_DEMO} icon={Check} />
+            <ScopeList title="A medida para tu empresa" items={CUSTOM} icon={Wrench} />
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
             {LAYERS.map((l) => (
               <div key={l.n} className="glass-strong rounded-xl p-6 flex flex-col gap-3">
                 <div className="flex items-center justify-between">

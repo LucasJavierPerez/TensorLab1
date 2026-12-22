@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Layers } from "lucide-react";
+import { ArrowUpRight, Play, UploadCloud } from "lucide-react";
 import { Header } from "@/components/tl/Header";
 import { Footer } from "@/components/tl/Footer";
 import { EngineStatus } from "@/components/datalake/EngineStatus";
@@ -14,13 +15,13 @@ export const Route = createFileRoute("/datalake")({
       {
         name: "description",
         content:
-          "Subí un Excel sucio y mirá en segundos un Data Lakehouse real trabajando sobre tus datos: Bronze → Silver → Gold, DuckDB, anomalías con ML y un Copiloto IA. Para Agro, Logística, Industria y PyMEs.",
+          "Subí un Excel sucio y mirá en segundos un Data Lakehouse real trabajando sobre tus datos: Bronze → Silver → Gold, anomalías con ML y consultas en español. Para Agro, Logística, Industria y PyMEs.",
       },
       { property: "og:title", content: "Data Lake en vivo · TensorLabs" },
       {
         property: "og:description",
         content:
-          "Del Excel sucio a un Lakehouse con gráficos, anomalías y Copiloto IA. Probalo con tu archivo o con una muestra.",
+          "Del Excel sucio a un Lakehouse con gráficos, anomalías y consultas en español. Probalo con tu archivo o con una muestra.",
       },
     ],
   }),
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/datalake")({
 
 function DataLakePage() {
   const engine = useEngine();
+  const [featuredRequest, setFeaturedRequest] = useState(0);
 
   return (
     <div className="min-h-screen bg-atmosphere">
@@ -40,7 +42,7 @@ function DataLakePage() {
           <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full glass-strong text-xs font-mono-data mb-5">
             <span className="pulse-dot" />
             <span className="text-primary dark:text-glow font-semibold">
-              DATA LAKEHOUSE · BRONZE → SILVER → GOLD + ML + IA
+              DATA LAKEHOUSE · BRONZE → SILVER → GOLD + ML
             </span>
           </div>
 
@@ -53,18 +55,26 @@ function DataLakePage() {
                 </span>
               </h1>
               <p className="mt-4 text-[15px] md:text-base text-muted-foreground max-w-3xl leading-relaxed">
-                Construimos <strong className="text-foreground">Data Lakes a medida</strong> para
-                Agro, Logística, Industria y PyMEs: juntamos planillas, ERP y sensores en un solo
-                lugar, los limpiamos, detectamos anomalías con ML y dejamos un Copiloto IA que
-                responde en español sobre tus números. Esta demo corre el mismo motor, en vivo.
+                Esta demo toma una planilla desordenada, la limpia, arma gráficos, detecta anomalías
+                con ML y te deja hacerle preguntas en español. A partir de ahí construimos{" "}
+                <strong className="text-foreground">Data Lakes a medida</strong> para Agro,
+                Logística, Industria y PyMEs, conectados a los sistemas de cada empresa.
               </p>
             </div>
             <div className="col-span-12 lg:col-span-4 flex flex-wrap gap-2.5 lg:justify-end">
-              <a
-                href="#sandbox"
+              <button
+                type="button"
+                onClick={() => setFeaturedRequest((n) => n + 1)}
                 className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md bg-foreground text-background text-sm font-medium hover:opacity-90 transition"
               >
-                <Layers className="h-4 w-4" />
+                <Play className="h-4 w-4" />
+                Ver ejemplo de Agro
+              </button>
+              <a
+                href="#sandbox"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-md border border-border glass text-sm font-medium hover:bg-accent/40 transition"
+              >
+                <UploadCloud className="h-4 w-4 text-primary dark:text-glow" />
                 Probar con mi archivo
               </a>
               <Link
@@ -83,7 +93,7 @@ function DataLakePage() {
         </div>
       </section>
 
-      <Sandbox engine={engine} />
+      <Sandbox engine={engine} featuredRequest={featuredRequest} />
       <OfferSection />
 
       <Footer />

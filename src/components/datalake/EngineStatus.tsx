@@ -7,7 +7,7 @@ import type { EngineState } from "./useEngine";
 const AI_LABEL: Record<AiMode, string> = {
   gemini: "IA · Gemini",
   openai: "IA · OpenAI",
-  local_analytical: "IA · Analítica local (DuckDB)",
+  local_analytical: "Consultas en español",
 };
 
 type Props = EngineState & { retry: () => void };

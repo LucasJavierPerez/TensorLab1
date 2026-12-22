@@ -7,7 +7,7 @@ import { DataTable } from "./shared";
 const MODE_LABEL: Record<AiMode, string> = {
   gemini: "Gemini",
   openai: "OpenAI",
-  local_analytical: "Analítica local · DuckDB",
+  local_analytical: "Consulta directa · DuckDB",
 };
 
 export function CopilotTab({ run }: { run: RunAnalysisResponse }) {
@@ -44,8 +44,8 @@ export function CopilotTab({ run }: { run: RunAnalysisResponse }) {
           <h3 className="font-display text-lg font-semibold">Preguntale a tus datos</h3>
         </div>
         <p className="text-[13px] text-muted-foreground leading-relaxed max-w-2xl">
-          El copiloto responde en español y siempre muestra la consulta SQL que ejecutó sobre tu
-          tabla Silver. Cero invento: si el dato no está, te lo dice.
+          Escribí tu pregunta en español y la convertimos en una consulta sobre la tabla ya limpia.
+          Funciona mejor con totales, promedios y rankings, y podés ver el SQL que se ejecutó.
         </p>
       </div>
 

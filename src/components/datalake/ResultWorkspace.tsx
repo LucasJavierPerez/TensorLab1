@@ -13,7 +13,7 @@ const TABS: { key: TabKey; n: string; label: string }[] = [
   { key: "gold", n: "01", label: "Gold · Gráficos & ML" },
   { key: "bronze", n: "02", label: "Bronze · Auditoría" },
   { key: "silver", n: "03", label: "Silver · Limpieza & Esquema" },
-  { key: "copilot", n: "04", label: "Copiloto IA" },
+  { key: "copilot", n: "04", label: "Consultas sobre tus datos" },
 ];
 
 function Stat({ label, value }: { label: string; value: string }) {

@@ -17,7 +17,7 @@ const STAGES = [
   {
     n: "03",
     layer: "Gold",
-    title: "DuckDB, ML & IA",
+    title: "Indicadores & ML",
     note: "Calculamos KPIs, gráficos y anomalías con Isolation Forest.",
   },
 ];

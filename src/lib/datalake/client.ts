@@ -15,6 +15,9 @@ export const DATALAKE_API_URL: string = (
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 export const ACCEPTED_EXTENSIONS = [".xlsx", ".xls", ".csv"];
 
+/** Sample launched by the page's main call to action. */
+export const FEATURED_SAMPLE = { id: "agro_lotes", filename: "agro_lotes_sucios.xlsx" };
+
 export class DatalakeApiError extends Error {
   status: number | null;
   constructor(message: string, status: number | null = null) {

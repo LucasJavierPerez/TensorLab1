@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ingestFile, runSample } from "@/lib/datalake/client";
+import { FEATURED_SAMPLE, ingestFile, runSample } from "@/lib/datalake/client";
 import type { RunAnalysisResponse, SampleInfo } from "@/lib/datalake/types";
 import { IngestZone } from "./IngestZone";
 import { MedallionStepper } from "./MedallionStepper";
@@ -12,7 +12,13 @@ type Phase =
   | { kind: "processing"; label: string }
   | { kind: "done"; run: RunAnalysisResponse };
 
-export function Sandbox({ engine }: { engine: EngineState & { retry: () => void } }) {
+type Props = {
+  engine: EngineState & { retry: () => void };
+  /** Incremented by the page to run the featured sample; 0 means not requested. */
+  featuredRequest: number;
+};
+
+export function Sandbox({ engine, featuredRequest }: Props) {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [error, setError] = useState<string | null>(null);
   const anchorRef = useRef<HTMLDivElement>(null);
@@ -34,6 +40,12 @@ export function Sandbox({ engine }: { engine: EngineState & { retry: () => void 
     }
   }, []);
 
+  useEffect(() => {
+    if (featuredRequest > 0) {
+      void execute(FEATURED_SAMPLE.filename, () => runSample(FEATURED_SAMPLE.id));
+    }
+  }, [featuredRequest, execute]);
+
   // Bring the sandbox into view when a run starts or finishes (client-only effect).
   useEffect(() => {
     if (phase.kind !== "idle") {
@@ -47,10 +59,10 @@ export function Sandbox({ engine }: { engine: EngineState & { retry: () => void 
         <div ref={anchorRef} className="scroll-mt-20 mb-6">
           <SectionTitle
             tag="— Módulo 1 · Sandbox en vivo"
-            title="Probalo con un archivo real (o uno sucio de muestra)"
+            title="Miralo con un ejemplo o con tu propio archivo"
           >
-            No hay datos de ejemplo escritos a mano: lo que ves abajo lo calcula el motor en este
-            momento sobre el archivo que elijas.
+            Los archivos de ejemplo son ficticios, pero los resultados no están armados de antemano:
+            el motor los calcula en el momento.
           </SectionTitle>
         </div>
 
